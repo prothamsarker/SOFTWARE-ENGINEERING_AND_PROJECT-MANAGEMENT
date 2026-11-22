@@ -40,8 +40,8 @@ The following sequence illustrates the complete request-response flow when a cli
 sequenceDiagram
     autonumber
     actor Client as Client / Browser / cURL
-    participant Tomcat as Embedded Tomcat Server (Port 8080)
-    participant Dispatcher as DispatcherServlet (Spring MVC)
+    participant Tomcat as Embedded Tomcat Server [Port 8080]
+    participant Dispatcher as DispatcherServlet
     participant Handler as HandlerMapping
     participant Controller as HelloWorldController
     
@@ -50,34 +50,36 @@ sequenceDiagram
     Dispatcher->>Handler: Resolve Handler for URI "/"
     Handler-->>Dispatcher: Return HelloWorldController.hello()
     Dispatcher->>Controller: Invoke hello()
-    Controller-->>Dispatcher: Return "Hello World" (ResponseBody)
+    Controller-->>Dispatcher: Return "Hello World"
     Dispatcher-->>Tomcat: HTTP 200 OK with text/plain body
     Tomcat-->>Client: HTTP/1.1 200 OK ("Hello World")
 ```
 
 ### 2.2 Component Architecture Diagram
 
+![Component Architecture](screenshots/architecture_diagram.png)
+
 ```mermaid
-graph TD
-    subgraph Client Tier
+flowchart TD
+    subgraph ClientTier ["Client Tier"]
         Browser["Web Browser (HTTP Client)"]
         Curl["cURL / Postman / CLI"]
     end
 
-    subgraph Spring Boot Application Container (Port 8080)
-        subgraph Embedded Web Server
+    subgraph Container ["Spring Boot Application Container - Port 8080"]
+        subgraph WebServer ["Embedded Web Server"]
             Tomcat["Apache Tomcat 11.0.x"]
         end
 
-        subgraph Spring Web MVC Framework
+        subgraph Framework ["Spring Web MVC Framework"]
             DS["DispatcherServlet (Front Controller)"]
             HM["HandlerMapping / RequestMappingHandler"]
-            HMC["HttpMessageConverter (StringResponseBody)"]
+            HMC["HttpMessageConverter"]
         end
 
-        subgraph Application Business Logic
-            Controller["HelloWorldController<br/><code>@RestController</code><br/><code>@GetMapping('/')</code>"]
-            App["HelloworldApplication<br/><code>@SpringBootApplication</code>"]
+        subgraph AppLogic ["Application Business Logic"]
+            Controller["HelloWorldController<br/>@RestController<br/>@GetMapping('/')"]
+            App["HelloworldApplication<br/>@SpringBootApplication"]
         end
     end
 
