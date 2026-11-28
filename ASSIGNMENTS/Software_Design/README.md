@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Course** | Software Engineering (SE) |
+| **Course** | Software Engineering and Project Management  |
 | **Topic** | Software Design (Design Fundamentals, Architecture, Design Patterns, UI Design) |
 | **Source Material** | *SoftEng-Design.pdf* (155 slides) |
 | **Total Marks** | 40 |
