@@ -1,5 +1,13 @@
 # UML Modeling Visualizer
 
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Open_Visualizer-blue?style=for-the-badge)](https://prothamsarker.github.io/SOFTWARE-ENGINEERING_AND_PROJECT-MANAGEMENT/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Active-success?style=for-the-badge)](https://prothamsarker.github.io/SOFTWARE-ENGINEERING_AND_PROJECT-MANAGEMENT/)
+
+> **👉 Click here to launch the live interactive app:**  
+> ### [🔗 https://prothamsarker.github.io/SOFTWARE-ENGINEERING_AND_PROJECT-MANAGEMENT/](https://prothamsarker.github.io/SOFTWARE-ENGINEERING_AND_PROJECT-MANAGEMENT/)
+
+---
+
 An interactive educational single-file web application for Software Engineering, built strictly following the object-oriented modeling notation and principles in:
 > **Timothy C. Lethbridge & Robert Laganière**, *Object-Oriented Software Engineering: Practical Software Development using UML and Java*, McGraw-Hill (2nd Edition, 2005).
 
@@ -13,7 +21,7 @@ An interactive educational single-file web application for Software Engineering,
 - **Student ID:** IT23027
 - **Department:** Department of Information and Communication Technology (ICT)
 - **Institution:** Mawlana Bhashani Science and Technology University (MBSTU)
-- **Live Visualizer Application:** [index.html](./index.html)
+- **Source File:** [index.html](./index.html)
 
 ---
 
@@ -58,8 +66,6 @@ npx serve .
 
 ---
 
-## 🌐 Live Deployment on GitHub Pages
-
-The repository is configured to deploy directly to GitHub Pages:
-- **Repository Link:** [prothamsarker/SOFTWARE-ENGINEERING_AND_PROJECT-MANAGEMENT](https://github.com/prothamsarker/SOFTWARE-ENGINEERING_AND_PROJECT-MANAGEMENT)
-- **Folder Path:** `ASSIGNMENTS/Software Design and UML/`
+## 🌐 Live GitHub Pages URL
+- **Live Interactive Web App:** [https://prothamsarker.github.io/SOFTWARE-ENGINEERING_AND_PROJECT-MANAGEMENT/](https://prothamsarker.github.io/SOFTWARE-ENGINEERING_AND_PROJECT-MANAGEMENT/)
+- **Repository Path:** [`ASSIGNMENTS/Software Design and UML/`](https://github.com/prothamsarker/SOFTWARE-ENGINEERING_AND_PROJECT-MANAGEMENT/tree/main/ASSIGNMENTS/Software%20Design%20and%20UML)
