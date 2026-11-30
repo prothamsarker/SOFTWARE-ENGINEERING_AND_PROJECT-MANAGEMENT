@@ -1,0 +1,3619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>UML Modeling Visualizer | Lethbridge &amp; Laganière (2005)</title>
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & THEMES
+       ========================================================================== */
+    :root {
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-card-subtle: #f1f5f9;
+      --bg-toolbar: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-dim: #94a3b8;
+      --border-color: #cbd5e1;
+      --border-subtle: #e2e8f0;
+      
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-light: #eff6ff;
+      --accent-glow: rgba(37, 99, 235, 0.35);
+      
+      --header-grad: linear-gradient(135deg, #4338ca 0%, #0284c7 100%);
+      
+      /* SVG Specific */
+      --svg-bg: #ffffff;
+      --svg-node-bg: #f8fafc;
+      --svg-node-stroke: #334155;
+      --svg-node-header-bg: #e2e8f0;
+      --svg-line: #334155;
+      --svg-line-dim: #cbd5e1;
+      --svg-marker-bg: #ffffff;
+      --svg-text: #0f172a;
+      --svg-text-sub: #475569;
+      --svg-pill-bg: #ffffff;
+      --svg-alt-frame: #e2e8f0;
+      --svg-alt-tag-bg: #cbd5e1;
+      
+      --callout-bg: #f0fdf4;
+      --callout-border: #86efac;
+      --callout-text: #166534;
+      
+      --badge-bg: #e0f2fe;
+      --badge-text: #0369a1;
+      
+      --btn-bg: #ffffff;
+      --btn-border: #cbd5e1;
+      --btn-text: #1e293b;
+      --btn-hover: #f1f5f9;
+      
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.04);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #090d16;
+      --bg-card: #111827;
+      --bg-card-subtle: #172033;
+      --bg-toolbar: #131c2e;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --border-color: #334155;
+      --border-subtle: #1e293b;
+      
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --accent-light: rgba(56, 189, 248, 0.12);
+      --accent-glow: rgba(56, 189, 248, 0.45);
+      
+      --header-grad: linear-gradient(135deg, #312e81 0%, #0369a1 100%);
+      
+      /* SVG Specific */
+      --svg-bg: #0d1424;
+      --svg-node-bg: #162032;
+      --svg-node-stroke: #94a3b8;
+      --svg-node-header-bg: #1e293b;
+      --svg-line: #cbd5e1;
+      --svg-line-dim: #334155;
+      --svg-marker-bg: #162032;
+      --svg-text: #f8fafc;
+      --svg-text-sub: #cbd5e1;
+      --svg-pill-bg: #111827;
+      --svg-alt-frame: #1e293b;
+      --svg-alt-tag-bg: #334155;
+      
+      --callout-bg: #064e3b22;
+      --callout-border: #059669;
+      --callout-text: #6ee7b7;
+      
+      --badge-bg: #1e293b;
+      --badge-text: #38bdf8;
+      
+      --btn-bg: #1e293b;
+      --btn-border: #334155;
+      --btn-text: #f1f5f9;
+      --btn-hover: #27354f;
+      
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.4);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.5);
+    }
+
+    /* System dark mode fallback if no manual toggle has been applied */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg-page: #090d16;
+        --bg-card: #111827;
+        --bg-card-subtle: #172033;
+        --bg-toolbar: #131c2e;
+        --text-main: #f1f5f9;
+        --text-muted: #94a3b8;
+        --text-dim: #64748b;
+        --border-color: #334155;
+        --border-subtle: #1e293b;
+        --accent: #38bdf8;
+        --accent-hover: #7dd3fc;
+        --accent-light: rgba(56, 189, 248, 0.12);
+        --accent-glow: rgba(56, 189, 248, 0.45);
+        --header-grad: linear-gradient(135deg, #312e81 0%, #0369a1 100%);
+        --svg-bg: #0d1424;
+        --svg-node-bg: #162032;
+        --svg-node-stroke: #94a3b8;
+        --svg-node-header-bg: #1e293b;
+        --svg-line: #cbd5e1;
+        --svg-line-dim: #334155;
+        --svg-marker-bg: #162032;
+        --svg-text: #f8fafc;
+        --svg-text-sub: #cbd5e1;
+        --svg-pill-bg: #111827;
+        --svg-alt-frame: #1e293b;
+        --svg-alt-tag-bg: #334155;
+        --callout-bg: #064e3b22;
+        --callout-border: #059669;
+        --callout-text: #6ee7b7;
+        --badge-bg: #1e293b;
+        --badge-text: #38bdf8;
+        --btn-bg: #1e293b;
+        --btn-border: #334155;
+        --btn-text: #f1f5f9;
+        --btn-hover: #27354f;
+      }
+    }
+
+    /* ==========================================================================
+       RESET & BASE STYLES
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* ==========================================================================
+       HEADER
+       ========================================================================== */
+    .app-header {
+      background: var(--header-grad);
+      color: #ffffff;
+      padding: 1.25rem 1.75rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      z-index: 10;
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .title-group h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .title-group p {
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 0.2rem;
+      font-weight: 400;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .hdr-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      padding: 0.45rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(4px);
+    }
+
+    .hdr-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+      border-color: rgba(255, 255, 255, 0.6);
+      transform: translateY(-1px);
+    }
+
+    .hdr-btn:active {
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       NAVIGATION TABS
+       ========================================================================== */
+    .tabs-nav-wrapper {
+      max-width: 1440px;
+      margin: 1.25rem auto 0;
+      padding: 0 1.25rem;
+      width: 100%;
+    }
+
+    .tabs-pills {
+      display: flex;
+      gap: 0.5rem;
+      background: var(--bg-card);
+      padding: 0.375rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs-pills::-webkit-scrollbar { display: none; }
+
+    .tab-pill {
+      flex: 1;
+      min-width: max-content;
+      text-align: center;
+      padding: 0.5rem 1.15rem;
+      border-radius: 9999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .tab-pill:hover {
+      color: var(--text-main);
+      background: var(--bg-card-subtle);
+    }
+
+    .tab-pill.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 8px var(--accent-glow);
+    }
+
+    /* ==========================================================================
+       MAIN CONTENT (TWO COLUMNS)
+       ========================================================================== */
+    .main-container {
+      max-width: 1440px;
+      margin: 1.25rem auto;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 1.25rem;
+      flex: 1;
+      width: 100%;
+    }
+
+    @media (max-width: 1024px) {
+      .main-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* LEFT COLUMN: Educational Guide & Detail Panel */
+    .left-panel {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-height: 860px;
+      overflow-y: auto;
+    }
+
+    .panel-header h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .panel-header .diagram-tag {
+      font-size: 0.75rem;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .notation-bullets {
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .notation-bullets li {
+      position: relative;
+      padding-left: 1.25rem;
+      line-height: 1.45;
+    }
+
+    .notation-bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 0.35rem;
+      color: var(--accent);
+      font-weight: bold;
+      font-size: 1.1rem;
+      line-height: 1.2;
+    }
+
+    .callout-box {
+      background: var(--callout-bg);
+      border: 1px solid var(--callout-border);
+      border-left-width: 4px;
+      color: var(--callout-text);
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.8125rem;
+      line-height: 1.4;
+      display: flex;
+      gap: 0.5rem;
+      align-items: flex-start;
+    }
+
+    .callout-box span.icon {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    /* Detail Inspector Panel */
+    .detail-container {
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex: 1;
+    }
+
+    .detail-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.5rem;
+      gap: 0.5rem;
+    }
+
+    .detail-title-row h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .detail-type-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: 9999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      white-space: nowrap;
+    }
+
+    .detail-body {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      line-height: 1.5;
+    }
+
+    .detail-section-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: var(--text-dim);
+      margin-top: 0.25rem;
+    }
+
+    .detail-kv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+    }
+
+    .detail-kv-table td {
+      padding: 0.3rem 0;
+      vertical-align: top;
+    }
+
+    .detail-kv-table td.key {
+      font-weight: 600;
+      color: var(--text-main);
+      width: 38%;
+    }
+
+    .detail-kv-table td.val {
+      color: var(--text-muted);
+    }
+
+    .detail-list {
+      padding-left: 1.15rem;
+      margin-top: 0.2rem;
+    }
+
+    .detail-list li {
+      margin-bottom: 0.25rem;
+    }
+
+    .book-cite {
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 0.4rem 0.6rem;
+      border-radius: 6px;
+      border-left: 3px solid var(--accent);
+      margin-top: 0.4rem;
+    }
+
+    /* RIGHT COLUMN: Toolbar & Interactive SVG */
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      min-height: 600px;
+      background: var(--bg-card);
+    }
+
+    .diagram-toolbar {
+      padding: 0.65rem 1.25rem;
+      background: var(--bg-toolbar);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-height: 48px;
+    }
+
+    .tb-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .tb-btn {
+      background: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+      color: var(--btn-text);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: all 0.15s ease;
+    }
+
+    .tb-btn:hover:not(:disabled) {
+      background: var(--btn-hover);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .tb-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .tb-btn.active-sim {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 6px var(--accent-glow);
+    }
+
+    .tb-info {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .svg-wrapper {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--svg-bg);
+      padding: 0.5rem;
+    }
+
+    svg.uml-canvas {
+      width: 100%;
+      height: 100%;
+      max-height: 780px;
+      display: block;
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       SVG UML ELEMENT STYLING
+       ========================================================================== */
+    .uml-node {
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .uml-node:hover rect,
+    .uml-node:hover ellipse,
+    .uml-node:hover polygon,
+    .uml-node:hover path.node-body {
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.15));
+      stroke: var(--accent) !important;
+    }
+
+    .uml-node.selected rect,
+    .uml-node.selected ellipse,
+    .uml-node.selected polygon,
+    .uml-node.selected path.node-body {
+      stroke: var(--accent) !important;
+      stroke-width: 2.8px !important;
+      filter: drop-shadow(0 0 8px var(--accent-glow));
+    }
+
+    .uml-connector {
+      cursor: pointer;
+    }
+
+    .uml-connector:hover .vis-path {
+      stroke: var(--accent) !important;
+      stroke-width: 2.8px !important;
+    }
+
+    .uml-connector.selected .vis-path {
+      stroke: var(--accent) !important;
+      stroke-width: 3.2px !important;
+      filter: drop-shadow(0 0 6px var(--accent-glow));
+    }
+
+    /* Pulse animation for state simulation & active sequence message */
+    @keyframes pulseRing {
+      0% { transform: scale(0.97); opacity: 0.9; }
+      50% { transform: scale(1.03); opacity: 1; filter: drop-shadow(0 0 10px var(--accent)); }
+      100% { transform: scale(0.97); opacity: 0.9; }
+    }
+
+    .active-state-node rect,
+    .active-state-node ellipse {
+      animation: pulseRing 1.8s infinite ease-in-out;
+      stroke: var(--accent) !important;
+      stroke-width: 3.5px !important;
+    }
+
+    /* Sequence message dimming */
+    .seq-step {
+      transition: opacity 0.3s ease, filter 0.3s ease;
+    }
+
+    .seq-step.dimmed {
+      opacity: 0.18;
+    }
+
+    .seq-step.current {
+      opacity: 1;
+    }
+
+    .seq-step.current .vis-path {
+      stroke: var(--accent) !important;
+      stroke-width: 3.2px !important;
+      filter: drop-shadow(0 0 6px var(--accent-glow));
+    }
+
+    /* ==========================================================================
+       MODALS (CHEAT SHEET & QUIZ)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      max-width: 760px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      transform: translateY(20px);
+      transition: transform 0.25s ease;
+    }
+
+    .modal-backdrop.open .modal-dialog {
+      transform: translateY(0);
+    }
+
+    .modal-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .modal-close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      line-height: 1;
+      padding: 0.2rem;
+    }
+    .modal-close-btn:hover { color: var(--text-main); }
+
+    .modal-body {
+      padding: 1.5rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .cheat-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+    }
+
+    .cheat-table th, .cheat-table td {
+      border: 1px solid var(--border-subtle);
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+    }
+
+    .cheat-table th {
+      background: var(--bg-card-subtle);
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    /* Quiz Styles */
+    .quiz-card {
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-question {
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .quiz-opt-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.6rem 0.9rem;
+      text-align: left;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .quiz-opt-btn.correct {
+      background: #dcfce7 !important;
+      border-color: #22c55e !important;
+      color: #15803d !important;
+      font-weight: 600;
+    }
+
+    .quiz-opt-btn.wrong {
+      background: #fee2e2 !important;
+      border-color: #ef4444 !important;
+      color: #b91c1c !important;
+    }
+
+    .quiz-feedback {
+      margin-top: 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .app-footer {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-color);
+      padding: 1.25rem 1.75rem;
+      margin-top: auto;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .author-badge {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .repo-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .repo-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       TOP GRADIENT HEADER
+       ========================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="title-group">
+        <h1>
+          <span>📐</span> UML Modeling Visualizer
+        </h1>
+        <p>Software Engineering · Object-oriented modelling, after Lethbridge &amp; Laganière (2005)</p>
+      </div>
+
+      <div class="header-actions">
+        <button class="hdr-btn" id="btn-cheat-sheet" title="Open UML Cheat Sheet">
+          <span>📘</span> Cheat Sheet
+        </button>
+        <button class="hdr-btn" id="btn-quiz" title="Test UML Knowledge">
+          <span>🎯</span> Practice Quiz
+        </button>
+        <button class="hdr-btn" id="btn-export-svg" title="Export Current Diagram as SVG">
+          <span>📐</span> Export SVG
+        </button>
+        <button class="hdr-btn" id="btn-export-png" title="Export Current Diagram as PNG">
+          <span>📷</span> Export PNG
+        </button>
+        <button class="hdr-btn" id="btn-theme-toggle" title="Toggle Light / Dark Theme">
+          <span id="theme-icon">🌓</span> <span id="theme-label">Theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       PILL TABS NAVIGATION
+       ========================================================================== -->
+  <nav class="tabs-nav-wrapper" aria-label="UML Diagrams">
+    <div class="tabs-pills">
+      <button class="tab-pill active" data-tab="usecase"><span>👥</span> Use Case</button>
+      <button class="tab-pill" data-tab="class"><span>🏛️</span> Class</button>
+      <button class="tab-pill" data-tab="sequence"><span>⏱️</span> Sequence</button>
+      <button class="tab-pill" data-tab="state"><span>🔄</span> State</button>
+      <button class="tab-pill" data-tab="activity"><span>⚡</span> Activity</button>
+      <button class="tab-pill" data-tab="package"><span>📦</span> Package</button>
+    </div>
+  </nav>
+
+  <!-- ==========================================================================
+       MAIN CONTAINER: LEFT (EXPL/DETAIL) & RIGHT (TOOLBAR/SVG)
+       ========================================================================== -->
+  <main class="main-container">
+
+    <!-- LEFT COLUMN: DIAGRAM EXPLANATION & DETAIL PANEL -->
+    <aside class="card left-panel">
+      <div class="panel-header">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.25rem;">
+          <h2 id="view-title">Use Case Diagram</h2>
+          <span class="diagram-tag" id="view-tag">Behavioral View</span>
+        </div>
+      </div>
+
+      <!-- 3-4 Bullet points explaining the notation -->
+      <ul class="notation-bullets" id="view-bullets">
+        <!-- Injected via JavaScript -->
+      </ul>
+
+      <!-- Highlighted callout box telling user what to click -->
+      <div class="callout-box">
+        <span class="icon">💡</span>
+        <div id="callout-text">
+          Click any actor, use case ellipse, or relationship arrow in the diagram to inspect its formal OOSE specification, preconditions, and flows.
+        </div>
+      </div>
+
+      <!-- Detail Panel for Currently Selected Element -->
+      <div class="detail-container">
+        <div class="detail-title-row">
+          <h3 id="detail-name">Select an element</h3>
+          <span class="detail-type-badge" id="detail-badge">Notation</span>
+        </div>
+
+        <div class="detail-body" id="detail-content">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT COLUMN: TOOLBAR & SVG CANVAS -->
+    <section class="card right-panel">
+      <div class="diagram-toolbar" id="diagram-toolbar">
+        <!-- Contextual Toolbar (populated dynamically for Sequence, State, etc.) -->
+        <div class="tb-controls" id="tb-controls">
+          <span class="tb-info" id="tb-hint">Select any diagram component to inspect its properties.</span>
+        </div>
+        <div class="tb-info" id="tb-status">
+          <span>Running Example: <strong>Text Editor Opening a File</strong></span>
+        </div>
+      </div>
+
+      <div class="svg-wrapper" id="svg-container">
+        <svg id="main-svg" class="uml-canvas" viewBox="0 0 940 560" preserveAspectRatio="xMidYMid meet">
+          <!-- SVG Definitions (Markers) -->
+          <defs>
+            <!-- Hollow Triangle for Generalization & Realization -->
+            <marker id="uml-triangle" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+              <polygon points="1,2 15,8 1,14" fill="var(--svg-marker-bg)" stroke="var(--svg-line)" stroke-width="1.8" stroke-linejoin="round"/>
+            </marker>
+
+            <!-- Open Arrow for Dependency, «include», «extend», Return message -->
+            <marker id="uml-open-arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+              <polyline points="2,2 13,7 2,12" fill="none" stroke="var(--svg-line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+
+            <!-- Filled Arrowhead for State Transition, Activity Flow, Call Message -->
+            <marker id="uml-filled-arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+              <polygon points="1,2 13,7 1,12" fill="var(--svg-line)" stroke="var(--svg-line)" stroke-width="1"/>
+            </marker>
+
+            <!-- Hollow Diamond for Aggregation (at start) -->
+            <marker id="uml-agg-start" viewBox="0 0 20 12" refX="1" refY="6" markerWidth="18" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+              <polygon points="1,6 10,1 19,6 10,11" fill="var(--svg-marker-bg)" stroke="var(--svg-line)" stroke-width="1.8" stroke-linejoin="round"/>
+            </marker>
+
+            <!-- Filled Diamond for Composition (at start) -->
+            <marker id="uml-comp-start" viewBox="0 0 20 12" refX="1" refY="6" markerWidth="18" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+              <polygon points="1,6 10,1 19,6 10,11" fill="var(--svg-line)" stroke="var(--svg-line)" stroke-width="1.8" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+
+          <!-- Dynamic Diagram Content Rendered Here -->
+          <g id="svg-diagram-root"></g>
+        </svg>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       MODAL: UML NOTATION CHEAT SHEET
+       ========================================================================== -->
+  <div class="modal-backdrop" id="modal-cheat-sheet">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>📘 UML Notation Cheat Sheet (Lethbridge &amp; Laganière 2005)</h3>
+        <button class="modal-close-btn" data-close="modal-cheat-sheet">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>A quick-reference summary of UML notations as defined in <em>Object-Oriented Software Engineering: Practical Software Development using UML and Java</em>:</p>
+        <table class="cheat-table">
+          <thead>
+            <tr>
+              <th>Concept</th>
+              <th>Symbol / Visual Form</th>
+              <th>Lethbridge &amp; Laganière Definition</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Association</strong></td>
+              <td>Solid line with multiplicities (e.g., <code>1</code>, <code>0..*</code>)</td>
+              <td>Indicates a semantic structural link between class instances. Optional direction arrow shows navigability.</td>
+            </tr>
+            <tr>
+              <td><strong>Aggregation</strong></td>
+              <td>Solid line with a <em>hollow diamond</em> at container end</td>
+              <td>Represents a loose "part-of" relationship. The part can exist independently of the whole.</td>
+            </tr>
+            <tr>
+              <td><strong>Composition</strong></td>
+              <td>Solid line with a <em>filled diamond</em> at container end</td>
+              <td>A strong form of aggregation where parts are completely owned by the whole; lifetime is tied to the parent.</td>
+            </tr>
+            <tr>
+              <td><strong>Generalization</strong></td>
+              <td>Solid line with a <em>hollow triangle</em> pointing to parent</td>
+              <td>Subclass inherits all features (attributes, operations) of the superclass (the "is-a" rule).</td>
+            </tr>
+            <tr>
+              <td><strong>Realization</strong></td>
+              <td><em>Dashed line</em> with a hollow triangle pointing to interface</td>
+              <td>A class implements the exact contract/operations defined by an abstract <code>«interface»</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Dependency</strong></td>
+              <td><em>Dashed line</em> with an open arrow pointing to supplier</td>
+              <td>A weaker coupling where a class references another temporarily (e.g. method parameter or utility call).</td>
+            </tr>
+            <tr>
+              <td><strong>«include»</strong></td>
+              <td>Dashed arrow from base to included use case</td>
+              <td>Mandatory sub-behavior factored out and executed unconditionally whenever the base use case runs.</td>
+            </tr>
+            <tr>
+              <td><strong>«extend»</strong></td>
+              <td>Dashed arrow from extension to extended use case</td>
+              <td>Optional or conditional behavior inserted only when an extension point condition evaluates to true.</td>
+            </tr>
+            <tr>
+              <td><strong>Fork / Join Bar</strong></td>
+              <td>Thick horizontal or vertical synchronization bar</td>
+              <td>Fork splits a single flow into parallel threads; Join waits for all concurrent incoming flows before proceeding.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL: PRACTICE QUIZ
+       ========================================================================== -->
+  <div class="modal-backdrop" id="modal-quiz">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>🎯 UML Concept Check: "Which Relationship Is This?"</h3>
+        <button class="modal-close-btn" data-close="modal-quiz">&times;</button>
+      </div>
+      <div class="modal-body" id="quiz-container">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div>
+        <span class="author-badge">Author: Protham Sarker</span> · Student ID: <strong>IT23027</strong> · Department of ICT, Mawlana Bhashani Science and Technology University (MBSTU)
+      </div>
+      <div>
+        <a class="repo-link" href="https://github.com/prothamsarker/SOFTWARE-ENGINEERING_AND_PROJECT-MANAGEMENT/tree/main/ASSIGNMENTS/Software%20Design%20and%20UML" target="_blank" rel="noopener noreferrer">
+          <span>📦</span> Assignment Repository &amp; Documentation
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       JAVASCRIPT APPLICATION CODE
+       ========================================================================== -->
+  <script>
+    (function() {
+      'use strict';
+
+      /* ------------------------------------------------------------------------
+         APPLICATION STATE (NO LOCALSTORAGE AS REQUIRED)
+         ------------------------------------------------------------------------ */
+      const state = {
+        currentTab: 'usecase',
+        theme: 'light',
+        selectedKey: null,
+        // Sequence playback state
+        sequenceStep: 0,
+        totalSequenceSteps: 11,
+        sequenceTimer: null,
+        // State Machine simulation state
+        currentState: 'Closed',
+        // Quiz state
+        quizScore: 0,
+        quizAnswered: 0
+      };
+
+      /* ------------------------------------------------------------------------
+         DATA: DIAGRAM DESCRIPTIONS & NOTATION BULLETS
+         ------------------------------------------------------------------------ */
+      const DIAGRAM_INFO = {
+        usecase: {
+          title: "Use Case Diagram",
+          tag: "Functional Requirements View",
+          bullets: [
+            "Actors (stick figures) represent external roles (e.g. User) interacting with the system boundary.",
+            "Ellipses denote discrete user-visible goals with clear preconditions, flows, and postconditions.",
+            "Generalization (hollow triangle) models specialized variations of an existing use case.",
+            "«include» factors out mandatory sub-flows, while «extend» inserts optional behavior under specific guards."
+          ],
+          callout: "Click the User stick figure, any use case ellipse, or relationship arrow to inspect its full OOSE specification and alternative flows.",
+          defaultKey: "uc_open"
+        },
+        class: {
+          title: "Class Diagram",
+          tag: "Structural Domain View",
+          bullets: [
+            "Classes have 3 compartments: Name (with optional stereotype), Attributes, and Operations with visibility (+ / -).",
+            "Aggregation (hollow diamond) indicates shared ownership where parts may exist independently.",
+            "Composition (filled diamond) indicates strict lifetime ownership of components by the whole.",
+            "Realization (dashed line with hollow triangle) binds an implementation to an «interface» contract."
+          ],
+          callout: "Click any class box, interface, or relationship connector (aggregation, composition, realization, association) to inspect its OO role.",
+          defaultKey: "cls_doc_mgr"
+        },
+        sequence: {
+          title: "Sequence Diagram",
+          tag: "Dynamic Interaction View",
+          bullets: [
+            "Lifelines (dashed vertical lines) show chronological flow from top to bottom across objects.",
+            "Solid arrows with filled heads represent synchronous calls; dashed arrows represent return values.",
+            "Alt frames (labeled 'alt') depict conditional branching with distinct condition compartments separated by dashes.",
+            "Interactive Stepping: Use Step, Play, or keyboard arrow keys (←/→) to trace execution message-by-message."
+          ],
+          callout: "Use the toolbar buttons below (Step, Play, Show all) or press Left/Right Arrow keys to advance through file loading.",
+          defaultKey: "seq_msg_1"
+        },
+        state: {
+          title: "State Diagram",
+          tag: "Behavioral Lifecycle View",
+          bullets: [
+            "States represent periods in an object's lifecycle where it satisfies some condition or performs an activity.",
+            "Transitions are formally labeled 'event [guard] / action' as prescribed by Lethbridge & Laganière.",
+            "Opposing transitions between identical states (e.g. ActiveClean ↔ ActiveModified) use curved trajectory arrows.",
+            "Interactive Simulation: Click the dynamic event buttons in the toolbar to drive the document state machine."
+          ],
+          callout: "This diagram is an interactive simulation! Click the event buttons in the toolbar to transition the document lifecycle.",
+          defaultKey: "st_closed"
+        },
+        activity: {
+          title: "Activity Diagram",
+          tag: "Workflow & Concurrency View",
+          bullets: [
+            "Initial node (solid circle) marks the start of the flow; Activity Final (bullseye) marks completion.",
+            "Decision diamonds branch flow based on mutually exclusive guard conditions enclosed in brackets [guard].",
+            "Fork bars split a single token into parallel concurrent streams; Join bars synchronize them before continuing.",
+            "Flow Final node (circle with 'X') aborts a specific branch without terminating the entire application."
+          ],
+          callout: "Click any action node, decision diamond, fork/join concurrency bar, or final node to review its token flow semantics.",
+          defaultKey: "act_perm"
+        },
+        package: {
+          title: "Package Diagram",
+          tag: "Architectural Layering View",
+          bullets: [
+            "Tabbed package folders organize system classes into logical, high-cohesion subsystems.",
+            "Dashed dependency arrows with «use» or «import» illustrate compile-time and runtime coupling.",
+            "Follows the Layered Architecture pattern from Lethbridge & Laganière (ui → domain → persistence/util).",
+            "Lower layers remain independent of higher layers, ensuring loose coupling and testability."
+          ],
+          callout: "Click any architectural package folder to inspect its encapsulated classes, incoming clients, and outgoing suppliers.",
+          defaultKey: "pkg_domain"
+        }
+      };
+
+      /* ------------------------------------------------------------------------
+         DATA: DETAILED EXPLANATION LOOKUP (BY DATA-KEY)
+         ------------------------------------------------------------------------ */
+      const ELEMENT_DETAILS = {
+        // USE CASE ELEMENTS
+        actor_user: {
+          name: "User (Text Editor User)",
+          type: "Primary Actor",
+          badge: "Actor",
+          properties: {
+            "Role": "Human operator interacting with the text editor user interface",
+            "Initiates": "Open File, Open Recent File, Edit Buffer, Save File",
+            "Notation": "Stick figure labeled with the actor role name below"
+          },
+          description: "In Lethbridge & Laganière (2005), an actor represents a specific role played by an external entity (human user, peripheral device, or external system) that interacts directly with the software system boundary.",
+          notationGuide: "Actors are drawn outside the system boundary box. Associations connect them to the specific use cases they trigger.",
+          cite: "Lethbridge & Laganière §6.3: 'An actor is anything that needs to interact with the system.'"
+        },
+        uc_open: {
+          name: "Open File",
+          type: "Base Core Use Case",
+          badge: "«use case»",
+          properties: {
+            "Primary Actor": "User",
+            "Goal in Context": "Load an existing text document from storage into the editor workspace",
+            "Preconditions": "Editor application is active and responsive",
+            "Postconditions": "Selected file contents are decoded and displayed in an editable buffer marked clean"
+          },
+          description: "The primary workflow allowing users to browse their storage drive, pick a target document, decode its byte sequence, and display its plain text in an active editor window.",
+          steps: [
+            "1. User triggers 'Open File' command via menu or Ctrl+O shortcut.",
+            "2. System displays native file selection dialog.",
+            "3. User selects file and confirms.",
+            "4. System includes 'Read File Content' to pull bytes from physical storage.",
+            "5. System initializes document entity and renders text view."
+          ],
+          alternatives: [
+            "3a. User cancels file dialog → use case terminates without state change.",
+            "4a. File locked or permission denied → system displays error dialog and aborts."
+          ],
+          cite: "Lethbridge & Laganière §6.4: 'A use case is a typical interaction between an actor and a computer system.'"
+        },
+        uc_recent: {
+          name: "Open Recent File",
+          type: "Specialized Use Case",
+          badge: "Generalization",
+          properties: {
+            "Specializes": "Open File",
+            "Primary Actor": "User",
+            "Goal in Context": "Bypass the file chooser dialog by selecting from the MRU (Most Recently Used) list"
+          },
+          description: "Inherits all goals and postconditions from 'Open File', but specializes Step 2 by presenting a prioritized menu of recent file paths rather than opening a directory browser.",
+          notationGuide: "Connected to 'Open File' using a Generalization arrow (solid line with a hollow triangle pointing to the parent use case).",
+          cite: "Lethbridge & Laganière §6.6: 'Generalization between use cases indicates that the child use case is a more specific version of the parent.'"
+        },
+        uc_read: {
+          name: "Read File Content",
+          type: "Mandatory Included Sub-flow",
+          badge: "«include»",
+          properties: {
+            "Included By": "Open File, Open Recent File",
+            "Includes": "Detect Encoding",
+            "Purpose": "Stream raw binary octets from physical drive into memory buffer"
+          },
+          description: "An «include» relationship factors out common, mandatory sub-behavior executed unconditionally whenever the base use case runs.",
+          notationGuide: "Rendered as a dashed arrow pointing from the base use case to the included use case, adorned with the stereotype «include».",
+          cite: "Lethbridge & Laganière §6.6: 'An «include» dependency means that the base use case explicitly incorporates the behavior of another use case.'"
+        },
+        uc_detect: {
+          name: "Detect Encoding",
+          type: "Included Processing Sub-flow",
+          badge: "«include»",
+          properties: {
+            "Analyzes": "Byte Order Mark (BOM), UTF-8 / UTF-16 byte sequences, ASCII fallback",
+            "Default": "UTF-8 without BOM"
+          },
+          description: "Inspects raw binary buffers to identify the correct character encoding scheme before string conversion occurs.",
+          cite: "Lethbridge & Laganière §6.6: 'Factoring out sub-use cases avoids duplication across multiple high-level interactions.'"
+        },
+        uc_warn: {
+          name: "Display Encoding Warning",
+          type: "Optional Extension Sub-flow",
+          badge: "«extend»",
+          properties: {
+            "Extends": "Detect Encoding",
+            "Extension Point": "Post-Decoding Validation",
+            "Condition": "[invalid byte sequences detected or unrecognized encoding]"
+          },
+          description: "Represents optional, exceptional behavior inserted only when decoding heuristics encounter malformed bytes or ambiguous character tables.",
+          notationGuide: "Rendered as a dashed arrow from the extension use case to the base use case, adorned with «extend».",
+          cite: "Lethbridge & Laganière §6.6: 'An «extend» dependency indicates that one use case optionally provides additional behavior to another.'"
+        },
+        rel_uc_user_open: {
+          name: "User — Open File Association",
+          type: "Actor-to-Use-Case Association",
+          badge: "Association",
+          description: "A solid line indicating that the User actor initiates and participates in the Open File interaction.",
+          cite: "Lethbridge & Laganière §6.3: 'Associations link actors to use cases.'"
+        },
+        rel_uc_spec: {
+          name: "Open Recent File → Open File (Generalization)",
+          type: "Use Case Generalization",
+          badge: "Generalization",
+          description: "Shows that 'Open Recent File' is a specialized variant of 'Open File'. It inherits all parent behavior while overriding the file selection step.",
+          cite: "Lethbridge & Laganière §6.6: Generalization arrow with hollow triangle pointing to the super-use-case."
+        },
+        rel_uc_inc_read: {
+          name: "Open File → Read File Content («include»)",
+          type: "Inclusion Dependency",
+          badge: "«include»",
+          description: "Guarantees that reading file bytes is an indispensable part of executing Open File.",
+          cite: "Lethbridge & Laganière §6.6: Base use case cannot complete without executing the included flow."
+        },
+        rel_uc_inc_detect: {
+          name: "Read File Content → Detect Encoding («include»)",
+          type: "Inclusion Dependency",
+          badge: "«include»",
+          description: "Mandatory analysis step to inspect binary octets before passing them to the text buffer.",
+          cite: "Lethbridge & Laganière §6.6: Used for factoring out shared algorithms."
+        },
+        rel_uc_ext_warn: {
+          name: "Display Warning → Detect Encoding («extend»)",
+          type: "Extension Dependency",
+          badge: "«extend»",
+          description: "Executes conditionally when character decoding discovers invalid bytes or unknown code pages.",
+          cite: "Lethbridge & Laganière §6.6: Extension arrow points towards the use case being extended."
+        },
+
+        // CLASS DIAGRAM ELEMENTS
+        cls_editor_win: {
+          name: "EditorWindow",
+          type: "User Interface Controller",
+          badge: "«class»",
+          properties: {
+            "- windowTitle": "String (e.g. 'Editor - document.txt')",
+            "- isDirty": "Boolean = false",
+            "- currentPath": "String",
+            "+ openFileDialog()": "void",
+            "+ displayDocument(doc)": "void",
+            "+ showWarning(msg)": "void"
+          },
+          description: "Top-level window frame responsible for rendering text on screen, handling menu commands, and displaying status messages.",
+          notationGuide: "Three-compartment box: Top = Name, Middle = Attributes with visibility prefixes (- for private, + for public), Bottom = Operations.",
+          cite: "Lethbridge & Laganière §5.2: 'A class represents a concept with attributes and operations.'"
+        },
+        cls_doc_mgr: {
+          name: "DocumentManager",
+          type: "Domain Coordinator / Facade",
+          badge: "«class»",
+          properties: {
+            "- maxRecentFiles": "Integer = 10",
+            "- activeDocCount": "Integer",
+            "+ openDocument(path)": "TextDocument",
+            "+ closeDocument(doc)": "Boolean",
+            "+ getRecentFiles()": "List<String>"
+          },
+          description: "Coordinates document lifecycles, manages recent file history, and delegates physical storage access to FileStorage.",
+          cite: "Lethbridge & Laganière §5.3: 'Controllers coordinate use case execution and shield domain models from UI logic.'"
+        },
+        cls_text_doc: {
+          name: "TextDocument",
+          type: "Domain Entity",
+          badge: "«class»",
+          properties: {
+            "- filePath": "String",
+            "- rawBytes": "Byte[]",
+            "- encoding": "String = 'UTF-8'",
+            "- isReadOnly": "Boolean",
+            "+ getPlainText()": "String",
+            "+ setEncoding(enc)": "void",
+            "+ markClean()": "void",
+            "+ markDirty()": "void"
+          },
+          description: "Encapsulates the in-memory contents, character set, modification status, and file metadata of an opened document.",
+          cite: "Lethbridge & Laganière §5.2: 'Entity classes hold long-lived application data and business rules.'"
+        },
+        cls_file_storage: {
+          name: "«interface» FileStorage",
+          type: "Abstract Interface Contract",
+          badge: "«interface»",
+          properties: {
+            "+ readFile(path)": "Byte[]",
+            "+ writeFile(path, data)": "Boolean",
+            "+ exists(path)": "Boolean"
+          },
+          description: "Defines the storage contract decoupled from underlying operating system filesystems or cloud drives.",
+          notationGuide: "Stereotype «interface» placed above the interface name; operations are abstract contracts with no body.",
+          cite: "Lethbridge & Laganière §5.5: 'An interface defines operations that implementing classes must realize.'"
+        },
+        cls_local_disk: {
+          name: "LocalDiskStorage",
+          type: "Persistence Component",
+          badge: "«class»",
+          properties: {
+            "- basePath": "String",
+            "- fileLockHandle": "Long",
+            "+ readFile(path)": "Byte[]",
+            "+ writeFile(path, data)": "Boolean",
+            "+ exists(path)": "Boolean"
+          },
+          description: "Implements FileStorage via direct OS filesystem I/O calls, managing physical file handles and locks.",
+          cite: "Lethbridge & Laganière §5.5: 'Realization is the relationship between an interface and a class implementing it.'"
+        },
+        cls_encoding_det: {
+          name: "EncodingDetector",
+          type: "Utility Component",
+          badge: "«class»",
+          properties: {
+            "- fallbackCharset": "String = 'UTF-8'",
+            "- bomHeaderMap": "Map<String, Byte[]>",
+            "+ detectCharset(bytes)": "String",
+            "+ isValidUtf8(bytes)": "Boolean"
+          },
+          description: "Provides stateless character set sniffing algorithms to distinguish UTF-8, UTF-16, and ANSI codepages.",
+          cite: "Lethbridge & Laganière §5.2: 'Utility classes provide stateless helper methods used across components.'"
+        },
+        cls_recent_files: {
+          name: "RecentFilesList",
+          type: "Support Component",
+          badge: "«class»",
+          properties: {
+            "- filePaths": "List<String>",
+            "- capacity": "Integer = 10",
+            "+ addPath(path)": "void",
+            "+ removePath(path)": "void",
+            "+ clear()": "void"
+          },
+          description: "Maintains a bounded FIFO queue of recently accessed file paths serialized to preferences.",
+          cite: "Lethbridge & Laganière §5.3: 'Collections and helper structures support core domain workflows.'"
+        },
+        rel_cls_comp: {
+          name: "EditorWindow *--- 1 DocumentManager",
+          type: "Composition Relationship",
+          badge: "Composition",
+          properties: {
+            "Whole": "EditorWindow",
+            "Part": "DocumentManager",
+            "Multiplicity": "1 to 1",
+            "Notation": "Filled black diamond at the whole end (EditorWindow)"
+          },
+          description: "Composition is a strong form of aggregation where the part's lifecycle is strictly bound to the whole. If EditorWindow is closed and destroyed, its bound DocumentManager instance is also disposed.",
+          cite: "Lethbridge & Laganière §5.4: 'Composition implies that parts are destroyed when the whole is destroyed.'"
+        },
+        rel_cls_agg: {
+          name: "DocumentManager o--- 1 RecentFilesList",
+          type: "Aggregation Relationship",
+          badge: "Aggregation",
+          properties: {
+            "Aggregate Whole": "DocumentManager",
+            "Part": "RecentFilesList",
+            "Multiplicity": "1 to 1",
+            "Notation": "Hollow diamond at the container end (DocumentManager)"
+          },
+          description: "Aggregation represents a 'has-a' or 'part-of' relationship where the child component can logically exist independently of the container (e.g. recent file entries can be shared across multiple windows).",
+          cite: "Lethbridge & Laganière §5.4: 'Aggregation denotes a part-of relationship where parts can exist on their own.'"
+        },
+        rel_cls_assoc: {
+          name: "DocumentManager 1 <---> 0..* TextDocument",
+          type: "Association with Multiplicities",
+          badge: "Association",
+          properties: {
+            "Source Mult": "1 (DocumentManager)",
+            "Target Mult": "0..* (TextDocument)",
+            "Label": "manages >",
+            "Notation": "Solid line with multiplicity bounds labeled near endpoints"
+          },
+          description: "A bidirectional structural association indicating that one DocumentManager coordinates zero or more open TextDocument instances concurrently.",
+          cite: "Lethbridge & Laganière §5.3: 'Multiplicity specifies how many instances of one class can relate to one instance of another.'"
+        },
+        rel_cls_real: {
+          name: "LocalDiskStorage - - - |> FileStorage",
+          type: "Realization (Interface Implementation)",
+          badge: "Realization",
+          properties: {
+            "Implementer": "LocalDiskStorage",
+            "Interface": "FileStorage",
+            "Notation": "Dashed line with a hollow triangle pointing to the interface"
+          },
+          description: "LocalDiskStorage realizes (implements) all operation signatures declared by the FileStorage interface contract.",
+          cite: "Lethbridge & Laganière §5.5: 'Realization is drawn as a dashed line with an unfilled triangular arrowhead pointing to the interface.'"
+        },
+        rel_cls_dep: {
+          name: "TextDocument - - - > EncodingDetector",
+          type: "Dependency Relationship",
+          badge: "Dependency",
+          properties: {
+            "Client": "TextDocument",
+            "Supplier": "EncodingDetector",
+            "Stereotype": "«call»",
+            "Notation": "Dashed line with an open arrow pointing to supplier"
+          },
+          description: "TextDocument depends temporarily on EncodingDetector to sniff byte streams. It does not retain permanent ownership of the detector.",
+          cite: "Lethbridge & Laganière §5.6: 'A dependency exists when changes in one element may cause changes in another.'"
+        },
+        rel_cls_use_storage: {
+          name: "DocumentManager - - - > FileStorage",
+          type: "Usage Dependency",
+          badge: "Dependency",
+          description: "DocumentManager interacts with FileStorage exclusively through its abstract interface contract, honoring the Dependency Inversion Principle.",
+          cite: "Lethbridge & Laganière §5.6: 'Coupling to interfaces rather than concrete classes improves modularity.'"
+        },
+
+        // SEQUENCE DIAGRAM ELEMENTS
+        seq_msg_1: {
+          name: "1: openDocument(filePath)",
+          type: "Synchronous Call",
+          badge: "Message 1",
+          properties: {
+            "Sender": "EditorWindow (UI)",
+            "Receiver": "DocumentManager",
+            "Arguments": "filePath: String",
+            "Return Value": "TextDocument instance"
+          },
+          description: "The user interface delegates the document loading request to the domain coordinator, passing the absolute file path.",
+          cite: "Lethbridge & Laganière §8.2: 'Solid line with filled arrowhead represents a synchronous procedure call.'"
+        },
+        seq_msg_2: {
+          name: "2: exists(filePath)",
+          type: "Synchronous Call",
+          badge: "Message 2",
+          properties: {
+            "Sender": "DocumentManager",
+            "Receiver": "FileStorage (Interface)",
+            "Purpose": "Verify file existence and read permissions on disk"
+          },
+          description: "DocumentManager checks physical storage to confirm the targeted file is accessible before allocating memory buffers.",
+          cite: "Lethbridge & Laganière §8.2: 'Lifelines represent interacting instances.'"
+        },
+        seq_msg_3: {
+          name: "3: status: Boolean",
+          type: "Return Message",
+          badge: "Message 3",
+          properties: {
+            "Sender": "FileStorage",
+            "Receiver": "DocumentManager",
+            "Return Value": "true (accessible) / false (missing)"
+          },
+          description: "Storage driver returns whether the target path exists and is readable.",
+          notationGuide: "Dashed horizontal line with open arrowhead traveling back to caller.",
+          cite: "Lethbridge & Laganière §8.2: 'Dashed line with open arrowhead indicates return from procedure call.'"
+        },
+        seq_msg_4: {
+          name: "4: readFile(filePath)",
+          type: "Synchronous Call",
+          badge: "Message 4",
+          properties: {
+            "Branch": "alt [file exists & readable]",
+            "Sender": "DocumentManager",
+            "Receiver": "FileStorage",
+            "Action": "Streams raw binary octets from drive into memory"
+          },
+          description: "Inside the primary 'alt' fragment branch, DocumentManager instructs storage to stream file octets.",
+          cite: "Lethbridge & Laganière §8.4: 'Combined fragments (alt) show conditional execution.'"
+        },
+        seq_msg_5: {
+          name: "5: rawBytes: Byte[]",
+          type: "Return Message",
+          badge: "Message 5",
+          properties: {
+            "Return Payload": "Raw binary byte array"
+          },
+          description: "Binary data stream is returned to DocumentManager.",
+          cite: "Lethbridge & Laganière §8.2: Return values provide operation outputs."
+        },
+        seq_msg_6: {
+          name: "6: create(filePath, rawBytes)",
+          type: "Constructor Call",
+          badge: "Message 6",
+          properties: {
+            "Target": "TextDocument (new instance)",
+            "Role": "Instantiate entity and trigger charset decoding"
+          },
+          description: "DocumentManager constructs the TextDocument domain entity, initializing its internal buffer.",
+          cite: "Lethbridge & Laganière §8.2: 'Creation of an object is indicated by an arrow pointing to the new object lifeline.'"
+        },
+        seq_msg_7: {
+          name: "7: docInstance",
+          type: "Return Message",
+          badge: "Message 7",
+          description: "Constructed TextDocument instance reference returned to DocumentManager.",
+          cite: "Lethbridge & Laganière §8.2: Return arrow completes activation."
+        },
+        seq_msg_8: {
+          name: "8: return docInstance",
+          type: "Return Message",
+          badge: "Message 8",
+          description: "DocumentManager returns the ready TextDocument instance to EditorWindow.",
+          cite: "Lethbridge & Laganière §8.2: Successful completion of openDocument()."
+        },
+        seq_msg_9: {
+          name: "9: throw FileNotFoundException",
+          type: "Exceptional Return Message",
+          badge: "Message 9",
+          properties: {
+            "Branch": "alt [else: file missing or unreadable]",
+            "Signal": "Error / Exception propagation"
+          },
+          description: "When the file does not exist, DocumentManager raises an exception back to EditorWindow.",
+          cite: "Lethbridge & Laganière §8.4: Alternative execution compartment."
+        },
+        seq_msg_10: {
+          name: "10: showError('File not found')",
+          type: "Self-Call Message",
+          badge: "Message 10",
+          description: "EditorWindow triggers its internal error dialog to notify the user of the failed open attempt.",
+          notationGuide: "U-shaped curved loop arrow returning to the same lifeline.",
+          cite: "Lethbridge & Laganière §8.2: 'A self-call represents an object invoking its own method.'"
+        },
+        seq_msg_11: {
+          name: "11: displayDocument(doc)",
+          type: "Self-Call Message",
+          badge: "Message 11",
+          description: "EditorWindow binds the TextDocument text buffer to the UI text editor pane and sets titlebar.",
+          cite: "Lethbridge & Laganière §8.2: Final UI presentation step."
+        },
+        seq_alt_frame: {
+          name: "alt [condition] / [else] Fragment Frame",
+          type: "Combined Interaction Fragment",
+          badge: "alt frame",
+          properties: {
+            "Upper Guard": "[file exists & readable]",
+            "Lower Guard": "[else: file missing or unreadable]",
+            "Divider": "Dashed horizontal line dividing compartments"
+          },
+          description: "UML 2 alt fragment models mutually exclusive conditional paths, replacing legacy pseudo-code.",
+          cite: "Lethbridge & Laganière §8.4: 'An alt fragment represents a choice of behaviors.'"
+        },
+
+        // STATE DIAGRAM ELEMENTS
+        st_init: {
+          name: "Initial Pseudo-state",
+          type: "Initial Pseudo-state",
+          badge: "● Initial",
+          description: "Represents the starting point of the state machine upon editor boot. Not a formal state itself, but indicates default entry.",
+          cite: "Lethbridge & Laganière §8.5: 'A solid circle represents the initial pseudo-state.'"
+        },
+        st_closed: {
+          name: "Closed",
+          type: "Operational State",
+          badge: "State",
+          properties: {
+            "Entry Action": "clearBuffer(), resetUndoStack()",
+            "Invariant": "No document loaded; editor workspace is vacant"
+          },
+          description: "The baseline state where the editor window is open but no document file is currently loaded in memory.",
+          cite: "Lethbridge & Laganière §8.5: 'A rounded rectangle represents a state.'"
+        },
+        st_opening: {
+          name: "Opening",
+          type: "Transient Processing State",
+          badge: "State",
+          properties: {
+            "Entry Action": "showSpinner(), startDiskRead()",
+            "Exit Action": "hideSpinner()",
+            "Internal Activity": "Validating file path and reading octets"
+          },
+          description: "Active background reading and charset decoding of the selected file. Can transition to ActiveClean on success or back to Closed on error.",
+          cite: "Lethbridge & Laganière §8.5: 'States can execute ongoing activities while active.'"
+        },
+        st_clean: {
+          name: "ActiveClean",
+          type: "Stable State",
+          badge: "State",
+          properties: {
+            "Entry Action": "renderText(), setCleanTitle()",
+            "Dirty Flag": "false",
+            "Meaning": "Buffer contents match disk contents exactly"
+          },
+          description: "Document is loaded and displayed. Because no edits have been typed, the file can be closed without prompting for confirmation.",
+          cite: "Lethbridge & Laganière §8.5: 'An object remains in a state until an event triggers an outgoing transition.'"
+        },
+        st_dirty: {
+          name: "ActiveModified",
+          type: "Dirty State",
+          badge: "State",
+          properties: {
+            "Entry Action": "appendAsteriskToTitle(), markDirty()",
+            "Dirty Flag": "true",
+            "Meaning": "User has made unsaved edits in editor buffer"
+          },
+          description: "User keystrokes have modified the text buffer. A save action or undo-all action is required to return to ActiveClean.",
+          cite: "Lethbridge & Laganière §8.5: 'State attributes distinguish behavior during interactions.'"
+        },
+        st_saving: {
+          name: "Saving",
+          type: "I/O State",
+          badge: "State",
+          properties: {
+            "Entry Action": "flushToTempFile(), atomicRename()",
+            "Action on Success": "markClean(), updateLastModified()"
+          },
+          description: "Asynchronously writing dirty buffer contents to disk. Successful completion returns to ActiveClean.",
+          cite: "Lethbridge & Laganière §8.5: 'Transitions fire upon event occurrences.'"
+        },
+        st_closing: {
+          name: "Closing",
+          type: "Teardown State",
+          badge: "State",
+          properties: {
+            "Entry Action": "releaseFileLockHandle(), freeBufferMemory()"
+          },
+          description: "Flushing memory buffers and releasing operating system file locks prior to window disposal.",
+          cite: "Lethbridge & Laganière §8.5: 'Exit actions clean up resources before state departure.'"
+        },
+        st_final: {
+          name: "Final Pseudo-state",
+          type: "Final State",
+          badge: "⦿ Final",
+          description: "Denotes that the document session has completely terminated and the state machine has finished execution.",
+          cite: "Lethbridge & Laganière §8.5: 'A bullseye circle (circle with inner dot) represents the final state.'"
+        },
+        t_init_closed: {
+          name: "Initial → Closed",
+          type: "Initial Transition",
+          badge: "Transition",
+          description: "Fires automatically when the editor application launches.",
+          cite: "Lethbridge & Laganière §8.5: Default entry transition."
+        },
+        t_closed_opening: {
+          name: "openRequest(path) [exists] / startRead()",
+          type: "Transition: Closed → Opening",
+          badge: "Transition",
+          properties: {
+            "Event": "openRequest(path)",
+            "Guard": "[exists]",
+            "Action": "startRead()"
+          },
+          description: "User requests file opening; guarded by check that target file path exists on storage.",
+          notationGuide: "Standard format: event [guard] / action.",
+          cite: "Lethbridge & Laganière §8.5: 'A transition has an optional event trigger, guard condition, and action.'"
+        },
+        t_opening_clean: {
+          name: "readSuccess(bytes) [valid] / render()",
+          type: "Transition: Opening → ActiveClean",
+          badge: "Transition",
+          description: "Fires when disk octets are successfully read and verified, bringing the editor to ActiveClean.",
+          cite: "Lethbridge & Laganière §8.5: 'Guard condition [valid] must evaluate to true.'"
+        },
+        t_opening_closed: {
+          name: "readError / showDialog()",
+          type: "Transition: Opening → Closed (Curved Opposing)",
+          badge: "Curved Transition",
+          description: "Fires if reading fails (e.g. disk read error), returning the machine to Closed via a curved opposing trajectory.",
+          cite: "Lethbridge & Laganière §8.5: 'Curved arrows prevent overlap between reciprocal transitions.'"
+        },
+        t_clean_dirty: {
+          name: "keyTyped [isEditable] / appendUndo()",
+          type: "Transition: ActiveClean → ActiveModified",
+          badge: "Transition",
+          description: "Triggered whenever user inputs text into a clean document, shifting it to dirty state.",
+          cite: "Lethbridge & Laganière §8.5: Event occurrence changes object status."
+        },
+        t_dirty_clean: {
+          name: "undoAll [bufferClean] / restoreSnapshot()",
+          type: "Transition: ActiveModified → ActiveClean (Curved Opposing)",
+          badge: "Curved Transition",
+          description: "Triggered when user undos all changes back to original file snapshot; curved arrow in opposite direction.",
+          cite: "Lethbridge & Laganière §8.5: Reciprocal transition with distinct trigger and action."
+        },
+        t_dirty_saving: {
+          name: "saveRequest [canWrite] / writeBuffer()",
+          type: "Transition: ActiveModified → Saving",
+          badge: "Transition",
+          description: "User initiates file save; guarded by filesystem write permissions.",
+          cite: "Lethbridge & Laganière §8.5: Action initiates disk output."
+        },
+        t_saving_clean: {
+          name: "writeSuccess / updateTimestamp()",
+          type: "Transition: Saving → ActiveClean",
+          badge: "Transition",
+          description: "Write succeeds; document buffer marked clean and synced with disk timestamp.",
+          cite: "Lethbridge & Laganière §8.5: Return to steady state."
+        },
+        t_clean_closing: {
+          name: "closeRequest / flush()",
+          type: "Transition: ActiveClean → Closing",
+          badge: "Transition",
+          description: "Closing an unmodified document proceeds directly to resource release without unsaved changes warnings.",
+          cite: "Lethbridge & Laganière §8.5: Teardown transition."
+        },
+        t_closing_final: {
+          name: "closed / disposeWindow()",
+          type: "Transition: Closing → Final",
+          badge: "Transition",
+          description: "Releases OS window and file lock handles, terminating the state machine.",
+          cite: "Lethbridge & Laganière §8.5: Reaching final state."
+        },
+
+        // ACTIVITY DIAGRAM ELEMENTS
+        act_init: {
+          name: "Initial Activity Node",
+          type: "Control Flow Start",
+          badge: "● Initial",
+          description: "Marks where control flow begins when the user triggers the file open action in the editor.",
+          cite: "Lethbridge & Laganière §8.6: 'A solid circle marks the initial node of an activity diagram.'"
+        },
+        act_select: {
+          name: "Select File in Dialog",
+          type: "Action Node",
+          badge: "Action",
+          properties: {
+            "Actor": "User",
+            "Output": "filePath string"
+          },
+          description: "Displays the system file picker and collects the selected file path from user input.",
+          cite: "Lethbridge & Laganière §8.6: 'A rounded rectangle represents an action or activity.'"
+        },
+        act_perm: {
+          name: "Validate File Path & Permissions",
+          type: "Action Node",
+          badge: "Action",
+          properties: {
+            "Checks": "File existence, read permission, lock status"
+          },
+          description: "System verifies file availability before attempting to read bytes.",
+          cite: "Lethbridge & Laganière §8.6: Actions process data and forward control tokens."
+        },
+        act_dec: {
+          name: "Permission / Existence Decision Node",
+          type: "Decision Diamond",
+          badge: "Decision",
+          properties: {
+            "Guards": "[file valid & accessible] vs [else / error]"
+          },
+          description: "Evaluates file status. If valid, forwards token to parallel processing; otherwise branches to error handling.",
+          notationGuide: "Diamond with mutually exclusive guard conditions in square brackets [guard].",
+          cite: "Lethbridge & Laganière §8.6: 'A diamond represents a branch or decision point.'"
+        },
+        act_err: {
+          name: "Display Error & Abort",
+          type: "Action Node",
+          badge: "Action",
+          description: "Shows an alert explaining why the file could not be opened (e.g. permission denied or missing file).",
+          cite: "Lethbridge & Laganière §8.6: Error handling activity."
+        },
+        act_final_err: {
+          name: "Flow Final Node",
+          type: "Flow Termination",
+          badge: "⨂ Flow Final",
+          description: "Terminates this failed flow branch without ending the entire application process.",
+          notationGuide: "Circle with an inner 'X'.",
+          cite: "Lethbridge & Laganière §8.6: 'Flow final destroys tokens arriving at it without killing the whole activity.'"
+        },
+        act_fork: {
+          name: "Fork Concurrency Bar",
+          type: "Fork Node",
+          badge: "Fork Bar",
+          properties: {
+            "Input Flows": "1 incoming token",
+            "Output Flows": "2 concurrent parallel streams"
+          },
+          description: "Splits execution into two concurrent threads: Thread A reads bytes and sniffs encoding; Thread B extracts metadata and updates recent files.",
+          notationGuide: "Thick horizontal or vertical bar with one input and multiple outputs.",
+          cite: "Lethbridge & Laganière §8.6: 'A fork bar splits a single control flow into concurrent parallel flows.'"
+        },
+        act_read: {
+          name: "Read Raw Bytes into Buffer",
+          type: "Action Node (Thread A)",
+          badge: "Action",
+          description: "Streams raw binary octets from disk into an allocated RAM buffer.",
+          cite: "Lethbridge & Laganière §8.6: Concurrent action execution."
+        },
+        act_detect: {
+          name: "Detect Character Encoding",
+          type: "Action Node (Thread A)",
+          badge: "Action",
+          description: "Sniffs byte patterns to establish whether contents are UTF-8, UTF-16, or ISO-8859-1.",
+          cite: "Lethbridge & Laganière §8.6: Sequential activity within thread."
+        },
+        act_meta: {
+          name: "Extract File Metadata & Stats",
+          type: "Action Node (Thread B)",
+          badge: "Action",
+          description: "Extracts file size, modification timestamp, and read-only attributes concurrently.",
+          cite: "Lethbridge & Laganière §8.6: Independent parallel processing."
+        },
+        act_recent: {
+          name: "Add Path to Recent Files List",
+          type: "Action Node (Thread B)",
+          badge: "Action",
+          description: "Updates the MRU history list and serializes it to application preferences.",
+          cite: "Lethbridge & Laganière §8.6: Auxiliary background task."
+        },
+        act_join: {
+          name: "Join Synchronization Bar",
+          type: "Join Node",
+          badge: "Join Bar",
+          properties: {
+            "Condition": "Waits for tokens from both Thread A and Thread B before proceeding"
+          },
+          description: "Synchronizes the parallel threads. Control cannot pass forward until both charset detection and metadata extraction have completed.",
+          notationGuide: "Thick bar with multiple inputs and one output.",
+          cite: "Lethbridge & Laganière §8.6: 'A join bar synchronizes concurrent flows; all incoming tokens must arrive before outgoing fires.'"
+        },
+        act_render: {
+          name: "Initialize TextDocument & Bind View",
+          type: "Action Node",
+          badge: "Action",
+          description: "Instantiates TextDocument with decoded string data and mounts it into the active editor canvas.",
+          cite: "Lethbridge & Laganière §8.6: Final integration action."
+        },
+        act_final_succ: {
+          name: "Activity Final Node",
+          type: "Activity Termination",
+          badge: "⦿ Activity Final",
+          description: "Marks successful completion of the entire file opening process. All active tokens in this workflow are consumed.",
+          notationGuide: "Bullseye (circle with inner filled circle).",
+          cite: "Lethbridge & Laganière §8.6: 'Activity final terminates all flows in the activity.'"
+        },
+
+        // PACKAGE DIAGRAM ELEMENTS
+        pkg_ui: {
+          name: "ui (Presentation Layer)",
+          type: "Architectural Layer Package",
+          badge: "«package»",
+          properties: {
+            "Layer": "Presentation / Top Layer",
+            "Classes Contained": "EditorWindow, FileOpenDialog, MenuBarView, SyntaxHighlighter",
+            "Depends On": "domain, util"
+          },
+          description: "Contains all graphical components, window event listeners, dialogs, and syntax highlighting views. Communicates with business logic strictly through the domain layer.",
+          notationGuide: "Folder symbol with a rectangular tab at top-left containing package name.",
+          cite: "Lethbridge & Laganière §9.2: 'A package groups related classes into a coherent subsystem.'"
+        },
+        pkg_domain: {
+          name: "domain (Business Logic Layer)",
+          type: "Architectural Layer Package",
+          badge: "«package»",
+          properties: {
+            "Layer": "Core Domain / Application Layer",
+            "Classes Contained": "DocumentManager, TextDocument, TextBuffer, DocumentHistory",
+            "Depends On": "persistence, util"
+          },
+          description: "The heart of the editor. Encapsulates document state, undo/redo stacks, and text editing operations. It is completely decoupled from any UI framework.",
+          cite: "Lethbridge & Laganière §9.3: 'Domain packages contain business entities independent of UI.'"
+        },
+        pkg_persistence: {
+          name: "persistence (Data Access Layer)",
+          type: "Architectural Layer Package",
+          badge: "«package»",
+          properties: {
+            "Layer": "Data Storage / I/O Layer",
+            "Classes Contained": "«interface» FileStorage, LocalDiskStorage, CloudDriveStorage, FileLockService",
+            "Depends On": "util"
+          },
+          description: "Handles interaction with physical disk drives, cloud storage APIs, and file-locking primitives, isolating low-level I/O from domain entities.",
+          cite: "Lethbridge & Laganière §9.4: 'Layering ensures low-level storage details do not infect business logic.'"
+        },
+        pkg_util: {
+          name: "util (Cross-cutting Utility Layer)",
+          type: "Architectural Support Package",
+          badge: "«package»",
+          properties: {
+            "Layer": "Utility / Common Services",
+            "Classes Contained": "EncodingDetector, RecentFilesList, ByteConverter, FileHashHelper",
+            "Depends On": "None (leaf package)"
+          },
+          description: "Provides stateless helper routines, character encoding tables, and data structure utilities shared across all layers.",
+          cite: "Lethbridge & Laganière §9.2: 'Utility packages provide generic functionality without domain coupling.'"
+        },
+        rel_pkg_ui_domain: {
+          name: "ui - - - > domain («use»)",
+          type: "Package Dependency",
+          badge: "«use»",
+          description: "UI delegates user commands to Domain managers. Adheres to strict downward layering.",
+          cite: "Lethbridge & Laganière §9.3: 'Higher layers depend on lower layers, never the reverse.'"
+        },
+        rel_pkg_domain_persist: {
+          name: "domain - - - > persistence («use»)",
+          type: "Package Dependency",
+          badge: "«use»",
+          description: "Domain accesses storage via the abstract FileStorage interface defined in persistence.",
+          cite: "Lethbridge & Laganière §9.3: 'Dependency Inversion decouples domain logic from concrete I/O.'"
+        },
+        rel_pkg_domain_util: {
+          name: "domain - - - > util («use»)",
+          type: "Package Dependency",
+          badge: "«use»",
+          description: "Domain calls utility methods to perform byte conversion and charset sniffing.",
+          cite: "Lethbridge & Laganière §9.2: 'Cross-cutting utility access.'"
+        },
+        rel_pkg_persist_util: {
+          name: "persistence - - - > util («use»)",
+          type: "Package Dependency",
+          badge: "«use»",
+          description: "Persistence uses utility classes for byte stream checksums and buffering.",
+          cite: "Lethbridge & Laganière §9.2: 'Utility reuse across infrastructure.'"
+        },
+        rel_pkg_ui_util: {
+          name: "ui - - - > util («use»)",
+          type: "Package Dependency",
+          badge: "«use»",
+          description: "UI formats character set labels and display strings using utility helpers.",
+          cite: "Lethbridge & Laganière §9.3: 'Relaxed layering allows UI to access common utilities.'"
+        }
+      };
+
+      /* ------------------------------------------------------------------------
+         DATA: PRACTICE QUIZ QUESTIONS
+         ------------------------------------------------------------------------ */
+      const QUIZ_QUESTIONS = [
+        {
+          q: "1. In Lethbridge & Laganière (2005), which visual notation represents Aggregation?",
+          opts: [
+            "Solid line with a hollow diamond at the container end",
+            "Solid line with a filled black diamond at the container end",
+            "Dashed line with a hollow triangle arrowhead",
+            "Solid line with an open arrowhead"
+          ],
+          correct: 0,
+          exp: "Aggregation (shared 'part-of') is drawn with a hollow diamond at the container class. A filled diamond represents Composition (strict lifetime ownership)."
+        },
+        {
+          q: "2. In a Use Case diagram, what does the «extend» relationship represent?",
+          opts: [
+            "Mandatory sub-behavior that executes unconditionally in every run",
+            "Optional or conditional behavior inserted only under declared extension points",
+            "Inheritance of operations between parent and child use cases",
+            "A compile-time dependency between software packages"
+          ],
+          correct: 1,
+          exp: "«extend» models conditional, optional behavior inserted into the base use case only if the guard condition holds. «include» is used for mandatory sub-behavior."
+        },
+        {
+          q: "3. In an Activity diagram, what is the semantic role of a Join bar?",
+          opts: [
+            "Splits a single control flow into concurrent parallel threads",
+            "Branches execution based on mutually exclusive boolean guards",
+            "Synchronizes multiple concurrent incoming flows into a single outgoing flow",
+            "Terminates the entire application process"
+          ],
+          correct: 2,
+          exp: "A Join bar synchronizes concurrent streams: all incoming tokens must arrive before the single outgoing flow is released. A Fork bar splits flow."
+        },
+        {
+          q: "4. In UML class notation, how is Private visibility denoted?",
+          opts: [
+            "+ (plus sign)",
+            "- (minus sign)",
+            "# (hash sign)",
+            "~ (tilde sign)"
+          ],
+          correct: 1,
+          exp: "In UML: '+' denotes public, '-' denotes private, '#' denotes protected, and '~' denotes package visibility."
+        },
+        {
+          q: "5. What is the standard UML syntax for labeling a State Machine transition?",
+          opts: [
+            "action / event [guard]",
+            "event [guard] / action",
+            "[guard] event : action",
+            "event (parameters) -> targetState"
+          ],
+          correct: 1,
+          exp: "The UML standard prescribed in Lethbridge & Laganière is: event [guard] / action, where all parts are optional."
+        }
+      ];
+
+      /* ------------------------------------------------------------------------
+         GENERIC CONNECTOR MATHEMATICS & RENDERING
+         ------------------------------------------------------------------------ */
+
+      // Calculate intersection of a ray from shape center towards targetPoint with shape border
+      function getBorderIntersection(box, targetPoint) {
+        const cx = box.cx !== undefined ? box.cx : (box.x + box.w / 2);
+        const cy = box.cy !== undefined ? box.cy : (box.y + box.h / 2);
+        const dx = targetPoint.x - cx;
+        const dy = targetPoint.y - cy;
+
+        if (Math.abs(dx) < 1e-5 && Math.abs(dy) < 1e-5) {
+          return { x: cx, y: cy };
+        }
+
+        const shape = box.shape || 'rect';
+        const hw = (box.w || 80) / 2;
+        const hh = (box.h || 50) / 2;
+
+        if (shape === 'ellipse' || shape === 'circle') {
+          // Ray from (cx, cy) to ellipse border: (dx/hw)^2 + (dy/hh)^2 = 1
+          const scale = 1 / Math.sqrt((dx / hw) ** 2 + (dy / hh) ** 2);
+          return { x: cx + dx * scale, y: cy + dy * scale };
+        } else if (shape === 'diamond') {
+          // Diamond border: |dx| / hw + |dy| / hh = 1
+          const scale = 1 / (Math.abs(dx) / hw + Math.abs(dy) / hh);
+          return { x: cx + dx * scale, y: cy + dy * scale };
+        } else {
+          // Rectangle border: ray from center
+          const scaleX = Math.abs(dx) > 1e-6 ? hw / Math.abs(dx) : Infinity;
+          const scaleY = Math.abs(dy) > 1e-6 ? hh / Math.abs(dy) : Infinity;
+          const scale = Math.min(scaleX, scaleY);
+          return { x: cx + dx * scale, y: cy + dy * scale };
+        }
+      }
+
+      // Generic connector renderer
+      function renderConnector(sourceBox, targetBox, options) {
+        const {
+          key,
+          relType = 'association',
+          bend = 0,
+          label = '',
+          sourceMult = '',
+          targetMult = ''
+        } = options;
+
+        const sCenter = {
+          x: sourceBox.cx !== undefined ? sourceBox.cx : (sourceBox.x + sourceBox.w / 2),
+          y: sourceBox.cy !== undefined ? sourceBox.cy : (sourceBox.y + sourceBox.h / 2)
+        };
+        const tCenter = {
+          x: targetBox.cx !== undefined ? targetBox.cx : (targetBox.x + targetBox.w / 2),
+          y: targetBox.cy !== undefined ? targetBox.cy : (targetBox.y + targetBox.h / 2)
+        };
+
+        let p1, p2, pathD, labelPos, sMultPos, tMultPos;
+
+        if (Math.abs(bend) < 1e-4) {
+          // Straight line
+          p1 = getBorderIntersection(sourceBox, tCenter);
+          p2 = getBorderIntersection(targetBox, sCenter);
+          pathD = `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} L ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+
+          labelPos = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
+
+          const dx = p2.x - p1.x;
+          const dy = p2.y - p1.y;
+          const len = Math.hypot(dx, dy) || 1;
+          const tx = dx / len;
+          const ty = dy / len;
+          const nx = -ty;
+          const ny = tx;
+
+          // Offset label slightly off the line
+          labelPos.x += nx * 12;
+          labelPos.y += ny * 12;
+
+          sMultPos = { x: p1.x + tx * 22 + nx * 14, y: p1.y + ty * 22 + ny * 14 };
+          tMultPos = { x: p2.x - tx * 24 + nx * 14, y: p2.y - ty * 24 + ny * 14 };
+        } else {
+          // Curved quadratic Bezier line
+          const dx = tCenter.x - sCenter.x;
+          const dy = tCenter.y - sCenter.y;
+          const len = Math.hypot(dx, dy) || 1;
+          const nx = -dy / len;
+          const ny = dx / len;
+          const mx = (sCenter.x + tCenter.x) / 2;
+          const my = (sCenter.y + tCenter.y) / 2;
+          const cPoint = { x: mx + nx * bend, y: my + ny * bend };
+
+          p1 = getBorderIntersection(sourceBox, cPoint);
+          p2 = getBorderIntersection(targetBox, cPoint);
+          pathD = `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${cPoint.x.toFixed(1)} ${cPoint.y.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+
+          // Midpoint of quadratic curve at t=0.5
+          const qx = 0.25 * p1.x + 0.5 * cPoint.x + 0.25 * p2.x;
+          const qy = 0.25 * p1.y + 0.5 * cPoint.y + 0.25 * p2.y;
+          const offsetSign = bend >= 0 ? 1 : -1;
+          labelPos = { x: qx + nx * (14 * offsetSign), y: qy + ny * (14 * offsetSign) };
+
+          // Multiplicities along curve tangents
+          const stx = (cPoint.x - p1.x) / (Math.hypot(cPoint.x - p1.x, cPoint.y - p1.y) || 1);
+          const sty = (cPoint.y - p1.y) / (Math.hypot(cPoint.x - p1.x, cPoint.y - p1.y) || 1);
+          const ttx = (p2.x - cPoint.x) / (Math.hypot(p2.x - cPoint.x, p2.y - cPoint.y) || 1);
+          const tty = (p2.y - cPoint.y) / (Math.hypot(p2.x - cPoint.x, p2.y - cPoint.y) || 1);
+
+          sMultPos = { x: p1.x + stx * 22 - sty * 14, y: p1.y + sty * 22 + stx * 14 };
+          tMultPos = { x: p2.x - ttx * 24 - tty * 14, y: p2.y - tty * 24 + ttx * 14 };
+        }
+
+        // Marker & dash properties
+        let markerEnd = '';
+        let markerStart = '';
+        let strokeDash = '';
+
+        switch (relType) {
+          case 'generalization':
+            markerEnd = 'url(#uml-triangle)';
+            break;
+          case 'realization':
+            markerEnd = 'url(#uml-triangle)';
+            strokeDash = 'stroke-dasharray="6,4"';
+            break;
+          case 'dependency':
+          case 'include':
+          case 'extend':
+          case 'return':
+            markerEnd = 'url(#uml-open-arrow)';
+            strokeDash = 'stroke-dasharray="5,4"';
+            break;
+          case 'aggregation':
+            markerStart = 'url(#uml-agg-start)';
+            break;
+          case 'composition':
+            markerStart = 'url(#uml-comp-start)';
+            break;
+          case 'transition':
+          case 'controlflow':
+          case 'call':
+            markerEnd = 'url(#uml-filled-arrow)';
+            break;
+          case 'association':
+          default:
+            break;
+        }
+
+        let labelMarkup = '';
+        if (label) {
+          labelMarkup = `
+            <g class="connector-label-group">
+              <rect x="${(labelPos.x - 4).toFixed(1)}" y="${(labelPos.y - 10).toFixed(1)}" width="8" height="14" fill="var(--svg-pill-bg)" rx="3" class="lbl-bg"/>
+              <text x="${labelPos.x.toFixed(1)}" y="${labelPos.y.toFixed(1)}" fill="var(--svg-text-sub)" font-size="11.5" font-family="var(--font-family)" font-weight="600" text-anchor="middle" dominant-baseline="middle">${label}</text>
+            </g>
+          `;
+        }
+
+        let sMultMarkup = '';
+        if (sourceMult) {
+          sMultMarkup = `<text x="${sMultPos.x.toFixed(1)}" y="${sMultPos.y.toFixed(1)}" fill="var(--svg-text-sub)" font-size="11" font-family="var(--font-family)" font-weight="600" text-anchor="middle">${sourceMult}</text>`;
+        }
+
+        let tMultMarkup = '';
+        if (targetMult) {
+          tMultMarkup = `<text x="${tMultPos.x.toFixed(1)}" y="${tMultPos.y.toFixed(1)}" fill="var(--svg-text-sub)" font-size="11" font-family="var(--font-family)" font-weight="600" text-anchor="middle">${targetMult}</text>`;
+        }
+
+        return `
+          <g class="uml-connector" data-key="${key}">
+            <!-- Transparent wider hit path for easy clicking -->
+            <path d="${pathD}" fill="none" stroke="transparent" stroke-width="16" class="hit-path" />
+            <!-- Visible styled path -->
+            <path d="${pathD}" fill="none" stroke="var(--svg-line)" stroke-width="1.8" ${strokeDash} ${markerStart ? `marker-start="${markerStart}"` : ''} ${markerEnd ? `marker-end="${markerEnd}"` : ''} class="vis-path" />
+            ${labelMarkup}
+            ${sMultMarkup}
+            ${tMultMarkup}
+          </g>
+        `;
+      }
+
+      /* ------------------------------------------------------------------------
+         DIAGRAM 1: USE CASE DIAGRAM BUILDER
+         ------------------------------------------------------------------------ */
+      function renderUseCaseDiagram() {
+        const nodes = {
+          actor_user: { id: 'actor_user', cx: 100, cy: 235, w: 80, h: 140, shape: 'rect' },
+          uc_open: { id: 'uc_open', cx: 390, cy: 115, w: 190, h: 68, shape: 'ellipse' },
+          uc_recent: { id: 'uc_recent', cx: 390, cy: 355, w: 205, h: 68, shape: 'ellipse' },
+          uc_read: { id: 'uc_read', cx: 730, cy: 115, w: 200, h: 68, shape: 'ellipse' },
+          uc_detect: { id: 'uc_detect', cx: 730, cy: 235, w: 190, h: 68, shape: 'ellipse' },
+          uc_warn: { id: 'uc_warn', cx: 730, cy: 375, w: 220, h: 72, shape: 'ellipse' }
+        };
+
+        const connectors = [
+          renderConnector(nodes.actor_user, nodes.uc_open, { key: 'rel_uc_user_open', relType: 'association' }),
+          renderConnector(nodes.actor_user, nodes.uc_recent, { key: 'rel_uc_user_recent', relType: 'association' }),
+          renderConnector(nodes.uc_recent, nodes.uc_open, { key: 'rel_uc_spec', relType: 'generalization' }),
+          renderConnector(nodes.uc_open, nodes.uc_read, { key: 'rel_uc_inc_read', relType: 'include', label: '«include»' }),
+          renderConnector(nodes.uc_read, nodes.uc_detect, { key: 'rel_uc_inc_detect', relType: 'include', label: '«include»' }),
+          renderConnector(nodes.uc_warn, nodes.uc_detect, { key: 'rel_uc_ext_warn', relType: 'extend', label: '«extend»', bend: 20 })
+        ];
+
+        return `
+          <!-- System Boundary Box -->
+          <g>
+            <rect x="220" y="25" width="690" height="425" rx="8" fill="var(--svg-node-bg)" stroke="var(--border-color)" stroke-dasharray="6,4" stroke-width="1.8" />
+            <text x="240" y="52" fill="var(--svg-text-sub)" font-size="13" font-weight="700" font-family="var(--font-family)">«system» Text Editor Application</text>
+          </g>
+
+          <!-- Connectors -->
+          ${connectors.join('')}
+
+          <!-- Actor: User (Stick Figure) -->
+          <g class="uml-node" data-key="actor_user" transform="translate(100, 235)">
+            <rect x="-40" y="-70" width="80" height="140" fill="transparent" stroke="none" />
+            <!-- Head -->
+            <circle cx="0" cy="-42" r="16" fill="var(--svg-node-bg)" stroke="var(--svg-line)" stroke-width="2.2" />
+            <!-- Spine -->
+            <line x1="0" y1="-26" x2="0" y2="12" stroke="var(--svg-line)" stroke-width="2.2" />
+            <!-- Arms -->
+            <line x1="-28" y1="-10" x2="28" y2="-10" stroke="var(--svg-line)" stroke-width="2.2" />
+            <!-- Legs -->
+            <line x1="0" y1="12" x2="-22" y2="52" stroke="var(--svg-line)" stroke-width="2.2" />
+            <line x1="0" y1="12" x2="22" y2="52" stroke="var(--svg-line)" stroke-width="2.2" />
+            <!-- Text -->
+            <text x="0" y="72" fill="var(--svg-text)" font-size="13" font-weight="700" text-anchor="middle" font-family="var(--font-family)">User</text>
+          </g>
+
+          <!-- 5 Use Case Ellipses -->
+          <!-- 1. Open File -->
+          <g class="uml-node" data-key="uc_open" transform="translate(390, 115)">
+            <ellipse cx="0" cy="0" rx="95" ry="34" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="2" />
+            <text x="0" y="4" fill="var(--svg-text)" font-size="13.5" font-weight="600" text-anchor="middle" font-family="var(--font-family)">Open File</text>
+          </g>
+
+          <!-- 2. Open Recent File -->
+          <g class="uml-node" data-key="uc_recent" transform="translate(390, 355)">
+            <ellipse cx="0" cy="0" rx="102" ry="34" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="2" />
+            <text x="0" y="4" fill="var(--svg-text)" font-size="13.5" font-weight="600" text-anchor="middle" font-family="var(--font-family)">Open Recent File</text>
+          </g>
+
+          <!-- 3. Read File Content -->
+          <g class="uml-node" data-key="uc_read" transform="translate(730, 115)">
+            <ellipse cx="0" cy="0" rx="100" ry="34" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="2" />
+            <text x="0" y="4" fill="var(--svg-text)" font-size="13.5" font-weight="600" text-anchor="middle" font-family="var(--font-family)">Read File Content</text>
+          </g>
+
+          <!-- 4. Detect Encoding -->
+          <g class="uml-node" data-key="uc_detect" transform="translate(730, 235)">
+            <ellipse cx="0" cy="0" rx="95" ry="34" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="2" />
+            <text x="0" y="4" fill="var(--svg-text)" font-size="13.5" font-weight="600" text-anchor="middle" font-family="var(--font-family)">Detect Encoding</text>
+          </g>
+
+          <!-- 5. Display Encoding Warning -->
+          <g class="uml-node" data-key="uc_warn" transform="translate(730, 375)">
+            <ellipse cx="0" cy="0" rx="110" ry="36" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="2" />
+            <text x="0" y="-4" fill="var(--svg-text)" font-size="12.5" font-weight="600" text-anchor="middle" font-family="var(--font-family)">Display Encoding</text>
+            <text x="0" y="14" fill="var(--svg-text)" font-size="12.5" font-weight="600" text-anchor="middle" font-family="var(--font-family)">Warning</text>
+          </g>
+        `;
+      }
+
+      /* ------------------------------------------------------------------------
+         DIAGRAM 2: CLASS DIAGRAM BUILDER
+         ------------------------------------------------------------------------ */
+      function renderClassDiagram() {
+        const nodes = {
+          cls_editor_win: { id: 'cls_editor_win', cx: 135, cy: 95, w: 220, h: 145, shape: 'rect' },
+          cls_doc_mgr: { id: 'cls_doc_mgr', cx: 465, cy: 95, w: 230, h: 145, shape: 'rect' },
+          cls_recent_files: { id: 'cls_recent_files', cx: 795, cy: 95, w: 195, h: 135, shape: 'rect' },
+          cls_file_storage: { id: 'cls_file_storage', cx: 135, cy: 285, w: 220, h: 120, shape: 'rect' },
+          cls_local_disk: { id: 'cls_local_disk', cx: 135, cy: 450, w: 220, h: 125, shape: 'rect' },
+          cls_text_doc: { id: 'cls_text_doc', cx: 465, cy: 345, w: 230, h: 165, shape: 'rect' },
+          cls_encoding_det: { id: 'cls_encoding_det', cx: 795, cy: 345, w: 205, h: 135, shape: 'rect' }
+        };
+
+        const connectors = [
+          // Composition: EditorWindow *--- 1 DocumentManager
+          renderConnector(nodes.cls_editor_win, nodes.cls_doc_mgr, {
+            key: 'rel_cls_comp',
+            relType: 'composition',
+            sourceMult: '1',
+            targetMult: '1'
+          }),
+          // Aggregation: DocumentManager o--- 1 RecentFilesList
+          renderConnector(nodes.cls_doc_mgr, nodes.cls_recent_files, {
+            key: 'rel_cls_agg',
+            relType: 'aggregation',
+            sourceMult: '1',
+            targetMult: '1'
+          }),
+          // Association: DocumentManager 1 <---> 0..* TextDocument
+          renderConnector(nodes.cls_doc_mgr, nodes.cls_text_doc, {
+            key: 'rel_cls_assoc',
+            relType: 'association',
+            label: 'manages >',
+            sourceMult: '1',
+            targetMult: '0..*'
+          }),
+          // Realization: LocalDiskStorage - - - |> FileStorage
+          renderConnector(nodes.cls_local_disk, nodes.cls_file_storage, {
+            key: 'rel_cls_real',
+            relType: 'realization'
+          }),
+          // Dependency: TextDocument - - - > EncodingDetector
+          renderConnector(nodes.cls_text_doc, nodes.cls_encoding_det, {
+            key: 'rel_cls_dep',
+            relType: 'dependency',
+            label: '«call»'
+          }),
+          // Usage Dependency: DocumentManager - - - > FileStorage
+          renderConnector(nodes.cls_doc_mgr, nodes.cls_file_storage, {
+            key: 'rel_cls_use_storage',
+            relType: 'dependency',
+            label: '«use»'
+          })
+        ];
+
+        return `
+          <!-- Connectors -->
+          ${connectors.join('')}
+
+          <!-- Class 1: EditorWindow -->
+          <g class="uml-node" data-key="cls_editor_win" transform="translate(25, 25)">
+            <rect x="0" y="0" width="220" height="142" rx="4" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" />
+            <!-- Compartment 1: Name -->
+            <rect x="0" y="0" width="220" height="28" fill="var(--svg-node-header-bg)" rx="4" />
+            <text x="110" y="19" fill="var(--svg-text)" font-size="12.5" font-weight="700" text-anchor="middle" font-family="var(--font-family)">EditorWindow</text>
+            <line x1="0" y1="28" x2="220" y2="28" stroke="var(--svg-node-stroke)" stroke-width="1.5" />
+            <!-- Compartment 2: Attributes -->
+            <text x="10" y="44" fill="var(--svg-text)" font-size="10.5" font-family="monospace">- windowTitle: String</text>
+            <text x="10" y="58" fill="var(--svg-text)" font-size="10.5" font-family="monospace">- isDirty: Boolean = false</text>
+            <text x="10" y="72" fill="var(--svg-text)" font-size="10.5" font-family="monospace">- currentPath: String</text>
+            <line x1="0" y1="80" x2="220" y2="80" stroke="var(--svg-node-stroke)" stroke-width="1.5" />
+            <!-- Compartment 3: Operations -->
+            <text x="10" y="96" fill="var(--svg-text)" font-size="10.5" font-family="monospace">+ openFileDialog(): void</text>
+            <text x="10" y="112" fill="var(--svg-text)" font-size="10.5" font-family="monospace">+ displayDocument(doc): void</text>
+            <text x="10" y="128" fill="var(--svg-text)" font-size="10.5" font-family="monospace">+ showWarning(msg): void</text>
+          </g>
+
+          <!-- Class 2: DocumentManager -->
+          <g class="uml-node" data-key="cls_doc_mgr" transform="translate(350, 25)">
+            <rect x="0" y="0" width="230" height="142" rx="4" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" />
+            <rect x="0" y="0" width="230" height="28" fill="var(--svg-node-header-bg)" rx="4" />
+            <text x="115" y="19" fill="var(--svg-text)" font-size="12.5" font-weight="700" text-anchor="middle" font-family="var(--font-family)">DocumentManager</text>
+            <line x1="0" y1="28" x2="230" y2="28" stroke="var(--svg-node-stroke)" stroke-width="1.5" />
+            <text x="10" y="45" fill="var(--svg-text)" font-size="10.5" font-family="monospace">- maxRecentFiles: Integer = 10</text>
+            <text x="10" y="60" fill="var(--svg-text)" font-size="10.5" font-family="monospace">- activeDocCount: Integer</text>
+            <line x1="0" y1="72" x2="230" y2="72" stroke="var(--svg-node-stroke)" stroke-width="1.5" />
+            <text x="10" y="90" fill="var(--svg-text)" font-size="10.5" font-family="monospace">+ openDocument(path): TextDoc</text>
+            <text x="10" y="106" fill="var(--svg-text)" font-size="10.5" font-family="monospace">+ closeDocument(doc): Boolean</text>
+            <text x="10" y="122" fill="var(--svg-text)" font-size="10.5" font-family="monospace">+ getRecentFiles(): List&lt;String&gt;</text>
+          </g>
+
+          <!-- Class 3: RecentFilesList -->
+          <g class="uml-node" data-key="cls_recent_files" transform="translate(700, 25)">
+            <rect x="0" y="0" width="195" height="135" rx="4" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" />
+            <rect x="0" y="0" width="195" height="28" fill="var(--svg-node-header-bg)" rx="4" />
+            <text x="97" y="19" fill="var(--svg-text)" font-size="12.5" font-weight="700" text-anchor="middle" font-family="var(--font-family)">RecentFilesList</text>
+            <line x1="0" y1="28" x2="195" y2="28" stroke="var(--svg-node-stroke)" stroke-width="1.5" />
+            <text x="10" y="45" fill="var(--svg-text)" font-size="10.5" font-family="monospace">- filePaths: List&lt;String&gt;</text>
+            <text x="10" y="60" fill="var(--svg-text)" font-size="10.5" font-family="monospace">- capacity: Integer = 10</text>
+            <line x1="0" y1="72" x2="195" y2="72" stroke="var(--svg-node-stroke)" stroke-width="1.5" />
+            <text x="10" y="90" fill="var(--svg-text)" font-size="10.5" font-family="monospace">+ addPath(path: String): void</text>
+            <text x="10" y="106" fill="var(--svg-text)" font-size="10.5" font-family="monospace">+ removePath(path): void</text>
+            <text x="10" y="122" fill="var(--svg-text)" font-size="10.5" font-family="monospace">+ clear(): void</text>
+          </g>
+
+          <!-- Class 4: Interface FileStorage -->
+          <g class="uml-node" data-key="cls_file_storage" transform="translate(25, 225)">
+            <rect x="0" y="0" width="220" height="118" rx="4" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" />
+            <rect x="0" y="0" width="220" height="36" fill="var(--svg-node-header-bg)" rx="4" />
+            <text x="110" y="14" fill="var(--svg-text-sub)" font-size="10" font-weight="600" text-anchor="middle" font-family="var(--font-family)">«interface»</text>
+            <text x="110" y="29" fill="var(--svg-text)" font-size="12" font-weight="700" text-anchor="middle" font-family="var(--font-family)">FileStorage</text>
+            <line x1="0" y1="36" x2="220" y2="36" stroke="var(--svg-node-stroke)" stroke-width="1.5" />
+            <!-- Interface has empty attribute compartment -->
+            <line x1="0" y1="46" x2="220" y2="46" stroke="var(--svg-node-stroke)" stroke-width="1.5" />
+            <text x="10" y="64" fill="var(--svg-text)" font-size="10.5" font-family="monospace">+ readFile(path): Byte[]</text>
+            <text x="10" y="80" fill="var(--svg-text)" font-size="10.5" font-family="monospace">+ writeFile(path, data): Bool</text>
+            <text x="10" y="96" fill="var(--svg-text)" font-size="10.5" font-family="monospace">+ exists(path): Boolean</text>
+          </g>
+
+          <!-- Class 5: LocalDiskStorage -->
+          <g class="uml-node" data-key="cls_local_disk" transform="translate(25, 385)">
+            <rect x="0" y="0" width="220" height="128" rx="4" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" />
+            <rect x="0" y="0" width="220" height="28" fill="var(--svg-node-header-bg)" rx="4" />
+            <text x="110" y="19" fill="var(--svg-text)" font-size="12" font-weight="700" text-anchor="middle" font-family="var(--font-family)">LocalDiskStorage</text>
+            <line x1="0" y1="28" x2="220" y2="28" stroke="var(--svg-node-stroke)" stroke-width="1.5" />
+            <text x="10" y="44" fill="var(--svg-text)" font-size="10.5" font-family="monospace">- basePath: String</text>
+            <text x="10" y="58" fill="var(--svg-text)" font-size="10.5" font-family="monospace">- fileLockHandle: Long</text>
+            <line x1="0" y1="68" x2="220" y2="68" stroke="var(--svg-node-stroke)" stroke-width="1.5" />
+            <text x="10" y="84" fill="var(--svg-text)" font-size="10.5" font-family="monospace">+ readFile(path): Byte[]</text>
+            <text x="10" y="99" fill="var(--svg-text)" font-size="10.5" font-family="monospace">+ writeFile(path, data): Bool</text>
+            <text x="10" y="114" fill="var(--svg-text)" font-size="10.5" font-family="monospace">+ exists(path): Boolean</text>
+          </g>
+
+          <!-- Class 6: TextDocument -->
+          <g class="uml-node" data-key="cls_text_doc" transform="translate(350, 260)">
+            <rect x="0" y="0" width="230" height="165" rx="4" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" />
+            <rect x="0" y="0" width="230" height="28" fill="var(--svg-node-header-bg)" rx="4" />
+            <text x="115" y="19" fill="var(--svg-text)" font-size="12.5" font-weight="700" text-anchor="middle" font-family="var(--font-family)">TextDocument</text>
+            <line x1="0" y1="28" x2="230" y2="28" stroke="var(--svg-node-stroke)" stroke-width="1.5" />
+            <text x="10" y="44" fill="var(--svg-text)" font-size="10.5" font-family="monospace">- filePath: String</text>
+            <text x="10" y="58" fill="var(--svg-text)" font-size="10.5" font-family="monospace">- rawBytes: Byte[]</text>
+            <text x="10" y="72" fill="var(--svg-text)" font-size="10.5" font-family="monospace">- encoding: String = "UTF-8"</text>
+            <text x="10" y="86" fill="var(--svg-text)" font-size="10.5" font-family="monospace">- isReadOnly: Boolean</text>
+            <line x1="0" y1="94" x2="230" y2="94" stroke="var(--svg-node-stroke)" stroke-width="1.5" />
+            <text x="10" y="110" fill="var(--svg-text)" font-size="10.5" font-family="monospace">+ getPlainText(): String</text>
+            <text x="10" y="125" fill="var(--svg-text)" font-size="10.5" font-family="monospace">+ setEncoding(enc): void</text>
+            <text x="10" y="140" fill="var(--svg-text)" font-size="10.5" font-family="monospace">+ markClean(): void</text>
+            <text x="10" y="155" fill="var(--svg-text)" font-size="10.5" font-family="monospace">+ markDirty(): void</text>
+          </g>
+
+          <!-- Class 7: EncodingDetector -->
+          <g class="uml-node" data-key="cls_encoding_det" transform="translate(695, 275)">
+            <rect x="0" y="0" width="205" height="135" rx="4" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" />
+            <rect x="0" y="0" width="205" height="28" fill="var(--svg-node-header-bg)" rx="4" />
+            <text x="102" y="19" fill="var(--svg-text)" font-size="12" font-weight="700" text-anchor="middle" font-family="var(--font-family)">EncodingDetector</text>
+            <line x1="0" y1="28" x2="205" y2="28" stroke="var(--svg-node-stroke)" stroke-width="1.5" />
+            <text x="10" y="45" fill="var(--svg-text)" font-size="10.5" font-family="monospace">- fallbackCharset: String</text>
+            <text x="10" y="60" fill="var(--svg-text)" font-size="10.5" font-family="monospace">- bomHeaderMap: Map</text>
+            <line x1="0" y1="72" x2="205" y2="72" stroke="var(--svg-node-stroke)" stroke-width="1.5" />
+            <text x="10" y="90" fill="var(--svg-text)" font-size="10.5" font-family="monospace">+ detectCharset(bytes): String</text>
+            <text x="10" y="108" fill="var(--svg-text)" font-size="10.5" font-family="monospace">+ isValidUtf8(bytes): Boolean</text>
+          </g>
+        `;
+      }
+
+      /* ------------------------------------------------------------------------
+         DIAGRAM 3: SEQUENCE DIAGRAM BUILDER
+         ------------------------------------------------------------------------ */
+      function renderSequenceDiagram() {
+        const cur = state.sequenceStep;
+
+        const messages = [
+          // Step 1: openDocument
+          {
+            key: 'seq_msg_1', step: 1, y: 95, x1: 110, x2: 360,
+            label: '1: openDocument(filePath)', isReturn: false
+          },
+          // Step 2: exists
+          {
+            key: 'seq_msg_2', step: 2, y: 125, x1: 360, x2: 600,
+            label: '2: exists(filePath)', isReturn: false
+          },
+          // Step 3: status boolean
+          {
+            key: 'seq_msg_3', step: 3, y: 155, x1: 600, x2: 360,
+            label: '3: status: Boolean', isReturn: true
+          },
+          // Step 4: readFile
+          {
+            key: 'seq_msg_4', step: 4, y: 220, x1: 360, x2: 600,
+            label: '4: readFile(filePath)', isReturn: false
+          },
+          // Step 5: rawBytes
+          {
+            key: 'seq_msg_5', step: 5, y: 250, x1: 600, x2: 360,
+            label: '5: rawBytes: Byte[]', isReturn: true
+          },
+          // Step 6: create
+          {
+            key: 'seq_msg_6', step: 6, y: 280, x1: 360, x2: 820,
+            label: '6: create(filePath, rawBytes)', isReturn: false
+          },
+          // Step 7: docInstance
+          {
+            key: 'seq_msg_7', step: 7, y: 305, x1: 820, x2: 360,
+            label: '7: docInstance', isReturn: true
+          },
+          // Step 8: return docInstance
+          {
+            key: 'seq_msg_8', step: 8, y: 325, x1: 360, x2: 110,
+            label: '8: return docInstance', isReturn: true
+          },
+          // Step 9: alt branch - throw FileNotFoundException
+          {
+            key: 'seq_msg_9', step: 9, y: 375, x1: 360, x2: 110,
+            label: '9: throw FileNotFoundException', isReturn: true
+          },
+          // Step 10: showError (self call)
+          {
+            key: 'seq_msg_10', step: 10, y: 405, isSelf: true, x: 110,
+            label: '10: showError("File not found")'
+          },
+          // Step 11: displayDocument (self call)
+          {
+            key: 'seq_msg_11', step: 11, y: 475, isSelf: true, x: 110,
+            label: '11: displayDocument(doc)'
+          }
+        ];
+
+        let msgMarkup = messages.map(m => {
+          const isDimmed = cur > 0 && m.step > cur;
+          const isCurrent = cur > 0 && m.step === cur;
+          const cls = `seq-step ${isDimmed ? 'dimmed' : ''} ${isCurrent ? 'current' : ''}`;
+
+          if (m.isSelf) {
+            // Self-call loop
+            const pathD = `M ${m.x + 7} ${m.y} L ${m.x + 40} ${m.y} L ${m.x + 40} ${m.y + 22} L ${m.x + 7} ${m.y + 22}`;
+            return `
+              <g class="uml-connector ${cls}" data-key="${m.key}">
+                <path d="${pathD}" fill="none" stroke="transparent" stroke-width="16" class="hit-path" />
+                <path d="${pathD}" fill="none" stroke="var(--svg-line)" stroke-width="1.8" marker-end="url(#uml-filled-arrow)" class="vis-path" />
+                <text x="${m.x + 48}" y="${m.y + 14}" fill="var(--svg-text)" font-size="11" font-weight="600" font-family="var(--font-family)">${m.label}</text>
+              </g>
+            `;
+          }
+
+          const marker = m.isReturn ? 'url(#uml-open-arrow)' : 'url(#uml-filled-arrow)';
+          const dash = m.isReturn ? 'stroke-dasharray="6,4"' : '';
+          const midX = (m.x1 + m.x2) / 2;
+
+          return `
+            <g class="uml-connector ${cls}" data-key="${m.key}">
+              <line x1="${m.x1}" y1="${m.y}" x2="${m.x2}" y2="${m.y}" stroke="transparent" stroke-width="16" class="hit-path" />
+              <line x1="${m.x1}" y1="${m.y}" x2="${m.x2}" y2="${m.y}" stroke="var(--svg-line)" stroke-width="1.8" ${dash} marker-end="${marker}" class="vis-path" />
+              <!-- Background label pill -->
+              <rect x="${midX - 80}" y="${m.y - 15}" width="160" height="13" fill="var(--svg-pill-bg)" rx="2" class="lbl-bg"/>
+              <text x="${midX}" y="${m.y - 4}" fill="var(--svg-text)" font-size="11" font-weight="600" text-anchor="middle" font-family="var(--font-family)">${m.label}</text>
+            </g>
+          `;
+        }).join('');
+
+        return `
+          <!-- Lifelines -->
+          <!-- 1. EditorWindow -->
+          <g>
+            <rect x="40" y="20" width="140" height="38" rx="4" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" />
+            <text x="110" y="44" fill="var(--svg-text)" font-size="12" font-weight="700" text-anchor="middle" font-family="var(--font-family)">w: EditorWindow</text>
+            <line x1="110" y1="58" x2="110" y2="520" stroke="var(--svg-line-dim)" stroke-dasharray="5,4" stroke-width="1.5" />
+            <!-- Activation Box -->
+            <rect x="103" y="90" width="14" height="400" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1.5" rx="2"/>
+          </g>
+
+          <!-- 2. DocumentManager -->
+          <g>
+            <rect x="290" y="20" width="140" height="38" rx="4" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" />
+            <text x="360" y="44" fill="var(--svg-text)" font-size="12" font-weight="700" text-anchor="middle" font-family="var(--font-family)">dm: DocManager</text>
+            <line x1="360" y1="58" x2="360" y2="520" stroke="var(--svg-line-dim)" stroke-dasharray="5,4" stroke-width="1.5" />
+            <rect x="353" y="95" width="14" height="290" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1.5" rx="2"/>
+          </g>
+
+          <!-- 3. FileStorage -->
+          <g>
+            <rect x="530" y="20" width="140" height="38" rx="4" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" />
+            <text x="600" y="44" fill="var(--svg-text)" font-size="12" font-weight="700" text-anchor="middle" font-family="var(--font-family)">fs: FileStorage</text>
+            <line x1="600" y1="58" x2="600" y2="520" stroke="var(--svg-line-dim)" stroke-dasharray="5,4" stroke-width="1.5" />
+            <rect x="593" y="125" width="14" height="35" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1.5" rx="2"/>
+            <rect x="593" y="220" width="14" height="35" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1.5" rx="2"/>
+          </g>
+
+          <!-- 4. TextDocument -->
+          <g>
+            <rect x="750" y="20" width="140" height="38" rx="4" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" />
+            <text x="820" y="44" fill="var(--svg-text)" font-size="12" font-weight="700" text-anchor="middle" font-family="var(--font-family)">doc: TextDocument</text>
+            <line x1="820" y1="58" x2="820" y2="520" stroke="var(--svg-line-dim)" stroke-dasharray="5,4" stroke-width="1.5" />
+            <rect x="813" y="280" width="14" height="30" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1.5" rx="2"/>
+          </g>
+
+          <!-- Alt Combined Fragment Frame -->
+          <g class="uml-node" data-key="seq_alt_frame">
+            <rect x="55" y="180" width="810" height="240" fill="transparent" stroke="var(--svg-alt-frame)" stroke-width="1.8" rx="4" />
+            <!-- Tag Box -->
+            <path d="M 55 180 L 105 180 L 115 195 L 115 205 L 55 205 Z" fill="var(--svg-alt-tag-bg)" />
+            <text x="75" y="196" fill="var(--svg-text)" font-size="11" font-weight="700" font-family="var(--font-family)">alt</text>
+            <!-- Guard 1 -->
+            <text x="125" y="196" fill="var(--accent)" font-size="11" font-weight="600" font-family="var(--font-family)">[file exists &amp; readable]</text>
+            <!-- Compartment Divider Line -->
+            <line x1="55" y1="345" x2="865" y2="345" stroke="var(--svg-alt-frame)" stroke-dasharray="6,4" stroke-width="1.5" />
+            <!-- Guard 2 -->
+            <text x="70" y="360" fill="var(--accent)" font-size="11" font-weight="600" font-family="var(--font-family)">[else: file missing or unreadable]</text>
+          </g>
+
+          <!-- Render All Messages -->
+          ${msgMarkup}
+        `;
+      }
+
+      /* ------------------------------------------------------------------------
+         DIAGRAM 4: STATE MACHINE SIMULATOR BUILDER
+         ------------------------------------------------------------------------ */
+      function renderStateDiagram() {
+        const cur = state.currentState;
+
+        const nodes = {
+          st_init: { id: 'st_init', cx: 60, cy: 140, w: 24, h: 24, shape: 'circle' },
+          st_closed: { id: 'st_closed', cx: 200, cy: 140, w: 140, h: 70, shape: 'rect' },
+          st_opening: { id: 'st_opening', cx: 470, cy: 140, w: 160, h: 70, shape: 'rect' },
+          st_clean: { id: 'st_clean', cx: 750, cy: 140, w: 160, h: 70, shape: 'rect' },
+          st_dirty: { id: 'st_dirty', cx: 750, cy: 360, w: 160, h: 70, shape: 'rect' },
+          st_saving: { id: 'st_saving', cx: 470, cy: 360, w: 160, h: 70, shape: 'rect' },
+          st_closing: { id: 'st_closing', cx: 200, cy: 360, w: 140, h: 70, shape: 'rect' },
+          st_final: { id: 'st_final', cx: 60, cy: 360, w: 30, h: 30, shape: 'circle' }
+        };
+
+        const connectors = [
+          // Init -> Closed
+          renderConnector(nodes.st_init, nodes.st_closed, {
+            key: 't_init_closed', relType: 'transition'
+          }),
+          // Closed -> Opening
+          renderConnector(nodes.st_closed, nodes.st_opening, {
+            key: 't_closed_opening', relType: 'transition',
+            label: 'openRequest(path) [exists] / startRead()', bend: -25
+          }),
+          // Opening -> Closed (Curved opposing transition)
+          renderConnector(nodes.st_opening, nodes.st_closed, {
+            key: 't_opening_closed', relType: 'transition',
+            label: 'readError / showDialog()', bend: -25
+          }),
+          // Opening -> ActiveClean
+          renderConnector(nodes.st_opening, nodes.st_clean, {
+            key: 't_opening_clean', relType: 'transition',
+            label: 'readSuccess [valid] / render()'
+          }),
+          // ActiveClean -> ActiveModified
+          renderConnector(nodes.st_clean, nodes.st_dirty, {
+            key: 't_clean_dirty', relType: 'transition',
+            label: 'keyTyped [isEditable] / appendUndo()', bend: 30
+          }),
+          // ActiveModified -> ActiveClean (Curved opposing transition)
+          renderConnector(nodes.st_dirty, nodes.st_clean, {
+            key: 't_dirty_clean', relType: 'transition',
+            label: 'undoAll [bufferClean] / restoreSnapshot()', bend: 30
+          }),
+          // ActiveModified -> Saving
+          renderConnector(nodes.st_dirty, nodes.st_saving, {
+            key: 't_dirty_saving', relType: 'transition',
+            label: 'saveRequest [canWrite] / writeBuffer()'
+          }),
+          // Saving -> ActiveClean
+          renderConnector(nodes.st_saving, nodes.st_clean, {
+            key: 't_saving_clean', relType: 'transition',
+            label: 'writeSuccess / updateTimestamp()', bend: 25
+          }),
+          // ActiveClean -> Closing
+          renderConnector(nodes.st_clean, nodes.st_closing, {
+            key: 't_clean_closing', relType: 'transition',
+            label: 'closeRequest / flush()', bend: 45
+          }),
+          // Closing -> Final
+          renderConnector(nodes.st_closing, nodes.st_final, {
+            key: 't_closing_final', relType: 'transition',
+            label: 'closed / dispose()'
+          })
+        ];
+
+        return `
+          <!-- Connectors -->
+          ${connectors.join('')}
+
+          <!-- Initial State (Solid Circle) -->
+          <g class="uml-node ${cur === 'Initial' ? 'active-state-node' : ''}" data-key="st_init">
+            <circle cx="60" cy="140" r="12" fill="var(--svg-line)" />
+          </g>
+
+          <!-- State: Closed -->
+          <g class="uml-node ${cur === 'Closed' ? 'active-state-node' : ''}" data-key="st_closed" transform="translate(130, 105)">
+            <rect x="0" y="0" width="140" height="70" rx="14" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="2" class="node-body" />
+            <text x="70" y="28" fill="var(--svg-text)" font-size="13" font-weight="700" text-anchor="middle" font-family="var(--font-family)">Closed</text>
+            <line x1="0" y1="38" x2="140" y2="38" stroke="var(--svg-node-stroke)" stroke-width="1" />
+            <text x="70" y="54" fill="var(--svg-text-sub)" font-size="10" text-anchor="middle" font-family="monospace">entry / clearBuffer()</text>
+          </g>
+
+          <!-- State: Opening -->
+          <g class="uml-node ${cur === 'Opening' ? 'active-state-node' : ''}" data-key="st_opening" transform="translate(390, 105)">
+            <rect x="0" y="0" width="160" height="70" rx="14" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="2" class="node-body" />
+            <text x="80" y="28" fill="var(--svg-text)" font-size="13" font-weight="700" text-anchor="middle" font-family="var(--font-family)">Opening</text>
+            <line x1="0" y1="38" x2="160" y2="38" stroke="var(--svg-node-stroke)" stroke-width="1" />
+            <text x="80" y="54" fill="var(--svg-text-sub)" font-size="10" text-anchor="middle" font-family="monospace">do / readBytes &amp; sniff</text>
+          </g>
+
+          <!-- State: ActiveClean -->
+          <g class="uml-node ${cur === 'ActiveClean' ? 'active-state-node' : ''}" data-key="st_clean" transform="translate(670, 105)">
+            <rect x="0" y="0" width="160" height="70" rx="14" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="2" class="node-body" />
+            <text x="80" y="28" fill="var(--svg-text)" font-size="13" font-weight="700" text-anchor="middle" font-family="var(--font-family)">ActiveClean</text>
+            <line x1="0" y1="38" x2="160" y2="38" stroke="var(--svg-node-stroke)" stroke-width="1" />
+            <text x="80" y="54" fill="var(--svg-text-sub)" font-size="10" text-anchor="middle" font-family="monospace">entry / renderText()</text>
+          </g>
+
+          <!-- State: ActiveModified -->
+          <g class="uml-node ${cur === 'ActiveModified' ? 'active-state-node' : ''}" data-key="st_dirty" transform="translate(670, 325)">
+            <rect x="0" y="0" width="160" height="70" rx="14" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="2" class="node-body" />
+            <text x="80" y="28" fill="var(--svg-text)" font-size="13" font-weight="700" text-anchor="middle" font-family="var(--font-family)">ActiveModified</text>
+            <line x1="0" y1="38" x2="160" y2="38" stroke="var(--svg-node-stroke)" stroke-width="1" />
+            <text x="80" y="54" fill="var(--svg-text-sub)" font-size="10" text-anchor="middle" font-family="monospace">entry / markDirty()</text>
+          </g>
+
+          <!-- State: Saving -->
+          <g class="uml-node ${cur === 'Saving' ? 'active-state-node' : ''}" data-key="st_saving" transform="translate(390, 325)">
+            <rect x="0" y="0" width="160" height="70" rx="14" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="2" class="node-body" />
+            <text x="80" y="28" fill="var(--svg-text)" font-size="13" font-weight="700" text-anchor="middle" font-family="var(--font-family)">Saving</text>
+            <line x1="0" y1="38" x2="160" y2="38" stroke="var(--svg-node-stroke)" stroke-width="1" />
+            <text x="80" y="54" fill="var(--svg-text-sub)" font-size="10" text-anchor="middle" font-family="monospace">do / writeDiskStream</text>
+          </g>
+
+          <!-- State: Closing -->
+          <g class="uml-node ${cur === 'Closing' ? 'active-state-node' : ''}" data-key="st_closing" transform="translate(130, 325)">
+            <rect x="0" y="0" width="140" height="70" rx="14" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="2" class="node-body" />
+            <text x="70" y="28" fill="var(--svg-text)" font-size="13" font-weight="700" text-anchor="middle" font-family="var(--font-family)">Closing</text>
+            <line x1="0" y1="38" x2="140" y2="38" stroke="var(--svg-node-stroke)" stroke-width="1" />
+            <text x="70" y="54" fill="var(--svg-text-sub)" font-size="10" text-anchor="middle" font-family="monospace">exit / releaseLock()</text>
+          </g>
+
+          <!-- Final State (Bullseye) -->
+          <g class="uml-node ${cur === 'Final' ? 'active-state-node' : ''}" data-key="st_final">
+            <circle cx="60" cy="360" r="15" fill="var(--svg-marker-bg)" stroke="var(--svg-line)" stroke-width="2" />
+            <circle cx="60" cy="360" r="9" fill="var(--svg-line)" />
+          </g>
+        `;
+      }
+
+      /* ------------------------------------------------------------------------
+         DIAGRAM 5: ACTIVITY DIAGRAM BUILDER
+         ------------------------------------------------------------------------ */
+      function renderActivityDiagram() {
+        const nodes = {
+          act_init: { id: 'act_init', cx: 470, cy: 30, w: 24, h: 24, shape: 'circle' },
+          act_select: { id: 'act_select', cx: 470, cy: 85, w: 230, h: 44, shape: 'rect' },
+          act_perm: { id: 'act_perm', cx: 470, cy: 155, w: 250, h: 44, shape: 'rect' },
+          act_dec: { id: 'act_dec', cx: 470, cy: 235, w: 48, h: 48, shape: 'diamond' },
+          act_err: { id: 'act_err', cx: 770, cy: 235, w: 180, h: 44, shape: 'rect' },
+          act_final_err: { id: 'act_final_err', cx: 770, cy: 320, w: 28, h: 28, shape: 'circle' },
+          act_fork: { id: 'act_fork', cx: 470, cy: 300, w: 460, h: 8, shape: 'rect' },
+          act_read: { id: 'act_read', cx: 330, cy: 345, w: 220, h: 44, shape: 'rect' },
+          act_detect: { id: 'act_detect', cx: 330, cy: 415, w: 220, h: 44, shape: 'rect' },
+          act_meta: { id: 'act_meta', cx: 610, cy: 345, w: 220, h: 44, shape: 'rect' },
+          act_recent: { id: 'act_recent', cx: 610, cy: 415, w: 220, h: 44, shape: 'rect' },
+          act_join: { id: 'act_join', cx: 470, cy: 475, w: 460, h: 8, shape: 'rect' },
+          act_render: { id: 'act_render', cx: 470, cy: 515, w: 250, h: 44, shape: 'rect' },
+          act_final_succ: { id: 'act_final_succ', cx: 470, cy: 585, w: 30, h: 30, shape: 'circle' }
+        };
+
+        const connectors = [
+          renderConnector(nodes.act_init, nodes.act_select, { key: 'act_flow_1', relType: 'controlflow' }),
+          renderConnector(nodes.act_select, nodes.act_perm, { key: 'act_flow_2', relType: 'controlflow' }),
+          renderConnector(nodes.act_perm, nodes.act_dec, { key: 'act_flow_3', relType: 'controlflow' }),
+          // Error branch
+          renderConnector(nodes.act_dec, nodes.act_err, { key: 'act_flow_err', relType: 'controlflow', label: '[else / error]' }),
+          renderConnector(nodes.act_err, nodes.act_final_err, { key: 'act_flow_err_term', relType: 'controlflow' }),
+          // Success branch -> Fork
+          renderConnector(nodes.act_dec, nodes.act_fork, { key: 'act_flow_succ', relType: 'controlflow', label: '[file valid & accessible]' }),
+          // Fork -> Concurrent branches
+          renderConnector(nodes.act_fork, nodes.act_read, { key: 'act_fork_read', relType: 'controlflow' }),
+          renderConnector(nodes.act_fork, nodes.act_meta, { key: 'act_fork_meta', relType: 'controlflow' }),
+          renderConnector(nodes.act_read, nodes.act_detect, { key: 'act_seq_detect', relType: 'controlflow' }),
+          renderConnector(nodes.act_meta, nodes.act_recent, { key: 'act_seq_recent', relType: 'controlflow' }),
+          // Concurrent branches -> Join
+          renderConnector(nodes.act_detect, nodes.act_join, { key: 'act_join_detect', relType: 'controlflow' }),
+          renderConnector(nodes.act_recent, nodes.act_join, { key: 'act_join_recent', relType: 'controlflow' }),
+          // Join -> Render -> Final
+          renderConnector(nodes.act_join, nodes.act_render, { key: 'act_flow_render', relType: 'controlflow' }),
+          renderConnector(nodes.act_render, nodes.act_final_succ, { key: 'act_flow_final', relType: 'controlflow' })
+        ];
+
+        return `
+          <!-- Connectors -->
+          ${connectors.join('')}
+
+          <!-- Initial Node -->
+          <g class="uml-node" data-key="act_init">
+            <circle cx="470" cy="30" r="12" fill="var(--svg-line)" />
+          </g>
+
+          <!-- Action: Select File -->
+          <g class="uml-node" data-key="act_select" transform="translate(355, 63)">
+            <rect x="0" y="0" width="230" height="44" rx="14" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" class="node-body" />
+            <text x="115" y="27" fill="var(--svg-text)" font-size="12" font-weight="600" text-anchor="middle" font-family="var(--font-family)">User Selects File in Dialog</text>
+          </g>
+
+          <!-- Action: Validate Permissions -->
+          <g class="uml-node" data-key="act_perm" transform="translate(345, 133)">
+            <rect x="0" y="0" width="250" height="44" rx="14" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" class="node-body" />
+            <text x="125" y="27" fill="var(--svg-text)" font-size="12" font-weight="600" text-anchor="middle" font-family="var(--font-family)">Validate File Path &amp; Permissions</text>
+          </g>
+
+          <!-- Decision Diamond -->
+          <g class="uml-node" data-key="act_dec" transform="translate(470, 235)">
+            <polygon points="0,-24 24,0 0,24 -24,0" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" />
+          </g>
+
+          <!-- Error Action -->
+          <g class="uml-node" data-key="act_err" transform="translate(680, 213)">
+            <rect x="0" y="0" width="180" height="44" rx="14" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" class="node-body" />
+            <text x="90" y="27" fill="var(--svg-text)" font-size="12" font-weight="600" text-anchor="middle" font-family="var(--font-family)">Display Error &amp; Abort</text>
+          </g>
+
+          <!-- Flow Final Node (Circle with X) -->
+          <g class="uml-node" data-key="act_final_err">
+            <circle cx="770" cy="320" r="14" fill="var(--svg-marker-bg)" stroke="var(--svg-line)" stroke-width="2" />
+            <line x1="760" y1="310" x2="780" y2="330" stroke="var(--svg-line)" stroke-width="2" />
+            <line x1="780" y1="310" x2="760" y2="330" stroke="var(--svg-line)" stroke-width="2" />
+          </g>
+
+          <!-- Fork Bar (Thick Horizontal Bar) -->
+          <g class="uml-node" data-key="act_fork">
+            <rect x="240" y="296" width="460" height="8" rx="4" fill="var(--svg-line)" stroke="none" />
+          </g>
+
+          <!-- Action: Read Raw Bytes (Thread A) -->
+          <g class="uml-node" data-key="act_read" transform="translate(220, 323)">
+            <rect x="0" y="0" width="220" height="44" rx="14" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" class="node-body" />
+            <text x="110" y="27" fill="var(--svg-text)" font-size="12" font-weight="600" text-anchor="middle" font-family="var(--font-family)">Read Raw Bytes into Buffer</text>
+          </g>
+
+          <!-- Action: Detect Encoding (Thread A) -->
+          <g class="uml-node" data-key="act_detect" transform="translate(220, 393)">
+            <rect x="0" y="0" width="220" height="44" rx="14" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" class="node-body" />
+            <text x="110" y="27" fill="var(--svg-text)" font-size="12" font-weight="600" text-anchor="middle" font-family="var(--font-family)">Detect Character Encoding</text>
+          </g>
+
+          <!-- Action: Extract Metadata (Thread B) -->
+          <g class="uml-node" data-key="act_meta" transform="translate(500, 323)">
+            <rect x="0" y="0" width="220" height="44" rx="14" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" class="node-body" />
+            <text x="110" y="27" fill="var(--svg-text)" font-size="12" font-weight="600" text-anchor="middle" font-family="var(--font-family)">Extract File Metadata &amp; Stats</text>
+          </g>
+
+          <!-- Action: Add to Recent (Thread B) -->
+          <g class="uml-node" data-key="act_recent" transform="translate(500, 393)">
+            <rect x="0" y="0" width="220" height="44" rx="14" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" class="node-body" />
+            <text x="110" y="27" fill="var(--svg-text)" font-size="12" font-weight="600" text-anchor="middle" font-family="var(--font-family)">Add Path to Recent Files List</text>
+          </g>
+
+          <!-- Join Bar (Thick Horizontal Bar) -->
+          <g class="uml-node" data-key="act_join">
+            <rect x="240" y="471" width="460" height="8" rx="4" fill="var(--svg-line)" stroke="none" />
+          </g>
+
+          <!-- Action: Initialize TextDocument -->
+          <g class="uml-node" data-key="act_render" transform="translate(345, 493)">
+            <rect x="0" y="0" width="250" height="44" rx="14" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" class="node-body" />
+            <text x="125" y="27" fill="var(--svg-text)" font-size="12" font-weight="600" text-anchor="middle" font-family="var(--font-family)">Initialize TextDoc &amp; Bind View</text>
+          </g>
+
+          <!-- Activity Final Node (Bullseye) -->
+          <g class="uml-node" data-key="act_final_succ">
+            <circle cx="470" cy="585" r="15" fill="var(--svg-marker-bg)" stroke="var(--svg-line)" stroke-width="2" />
+            <circle cx="470" cy="585" r="9" fill="var(--svg-line)" />
+          </g>
+        `;
+      }
+
+      /* ------------------------------------------------------------------------
+         DIAGRAM 6: PACKAGE DIAGRAM BUILDER
+         ------------------------------------------------------------------------ */
+      function renderPackageDiagram() {
+        const nodes = {
+          pkg_ui: { id: 'pkg_ui', cx: 230, cy: 135, w: 300, h: 170, shape: 'rect' },
+          pkg_domain: { id: 'pkg_domain', cx: 690, cy: 135, w: 300, h: 170, shape: 'rect' },
+          pkg_persistence: { id: 'pkg_persistence', cx: 230, cy: 395, w: 300, h: 170, shape: 'rect' },
+          pkg_util: { id: 'pkg_util', cx: 690, cy: 395, w: 300, h: 170, shape: 'rect' }
+        };
+
+        const connectors = [
+          // ui -> domain («use»)
+          renderConnector(nodes.pkg_ui, nodes.pkg_domain, {
+            key: 'rel_pkg_ui_domain', relType: 'dependency', label: '«use»'
+          }),
+          // domain -> persistence («use»)
+          renderConnector(nodes.pkg_domain, nodes.pkg_persistence, {
+            key: 'rel_pkg_domain_persist', relType: 'dependency', label: '«use»'
+          }),
+          // domain -> util («use»)
+          renderConnector(nodes.pkg_domain, nodes.pkg_util, {
+            key: 'rel_pkg_domain_util', relType: 'dependency', label: '«use»'
+          }),
+          // persistence -> util («use»)
+          renderConnector(nodes.pkg_persistence, nodes.pkg_util, {
+            key: 'rel_pkg_persist_util', relType: 'dependency', label: '«use»'
+          }),
+          // ui -> util («use») (curved around)
+          renderConnector(nodes.pkg_ui, nodes.pkg_util, {
+            key: 'rel_pkg_ui_util', relType: 'dependency', label: '«use»', bend: 35
+          })
+        ];
+
+        return `
+          <!-- Connectors -->
+          ${connectors.join('')}
+
+          <!-- Package 1: ui -->
+          <g class="uml-node" data-key="pkg_ui" transform="translate(80, 50)">
+            <!-- Folder Tab -->
+            <path d="M 0 0 L 70 0 L 80 18 L 0 18 Z" fill="var(--svg-node-header-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" />
+            <text x="12" y="14" fill="var(--svg-text)" font-size="12" font-weight="700" font-family="var(--font-family)">ui</text>
+            <!-- Folder Body -->
+            <rect x="0" y="18" width="300" height="152" rx="4" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" class="node-body" />
+            <text x="15" y="42" fill="var(--svg-text-sub)" font-size="11" font-weight="600" font-family="var(--font-family)">«package» Presentation Layer</text>
+            <!-- Enclosed Classes -->
+            <rect x="15" y="52" width="270" height="24" rx="3" fill="var(--svg-pill-bg)" stroke="var(--border-subtle)" />
+            <text x="25" y="68" fill="var(--svg-text)" font-size="11" font-family="monospace">EditorWindow</text>
+            <rect x="15" y="80" width="270" height="24" rx="3" fill="var(--svg-pill-bg)" stroke="var(--border-subtle)" />
+            <text x="25" y="96" fill="var(--svg-text)" font-size="11" font-family="monospace">FileOpenDialog</text>
+            <rect x="15" y="108" width="270" height="24" rx="3" fill="var(--svg-pill-bg)" stroke="var(--border-subtle)" />
+            <text x="25" y="124" fill="var(--svg-text)" font-size="11" font-family="monospace">MenuBarView</text>
+            <rect x="15" y="136" width="270" height="24" rx="3" fill="var(--svg-pill-bg)" stroke="var(--border-subtle)" />
+            <text x="25" y="152" fill="var(--svg-text)" font-size="11" font-family="monospace">SyntaxHighlighter</text>
+          </g>
+
+          <!-- Package 2: domain -->
+          <g class="uml-node" data-key="pkg_domain" transform="translate(540, 50)">
+            <path d="M 0 0 L 85 0 L 95 18 L 0 18 Z" fill="var(--svg-node-header-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" />
+            <text x="12" y="14" fill="var(--svg-text)" font-size="12" font-weight="700" font-family="var(--font-family)">domain</text>
+            <rect x="0" y="18" width="300" height="152" rx="4" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" class="node-body" />
+            <text x="15" y="42" fill="var(--svg-text-sub)" font-size="11" font-weight="600" font-family="var(--font-family)">«package» Core Logic Layer</text>
+            <rect x="15" y="52" width="270" height="24" rx="3" fill="var(--svg-pill-bg)" stroke="var(--border-subtle)" />
+            <text x="25" y="68" fill="var(--svg-text)" font-size="11" font-family="monospace">DocumentManager</text>
+            <rect x="15" y="80" width="270" height="24" rx="3" fill="var(--svg-pill-bg)" stroke="var(--border-subtle)" />
+            <text x="25" y="96" fill="var(--svg-text)" font-size="11" font-family="monospace">TextDocument</text>
+            <rect x="15" y="108" width="270" height="24" rx="3" fill="var(--svg-pill-bg)" stroke="var(--border-subtle)" />
+            <text x="25" y="124" fill="var(--svg-text)" font-size="11" font-family="monospace">TextBuffer</text>
+            <rect x="15" y="136" width="270" height="24" rx="3" fill="var(--svg-pill-bg)" stroke="var(--border-subtle)" />
+            <text x="25" y="152" fill="var(--svg-text)" font-size="11" font-family="monospace">DocumentHistory</text>
+          </g>
+
+          <!-- Package 3: persistence -->
+          <g class="uml-node" data-key="pkg_persistence" transform="translate(80, 310)">
+            <path d="M 0 0 L 110 0 L 120 18 L 0 18 Z" fill="var(--svg-node-header-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" />
+            <text x="12" y="14" fill="var(--svg-text)" font-size="12" font-weight="700" font-family="var(--font-family)">persistence</text>
+            <rect x="0" y="18" width="300" height="152" rx="4" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" class="node-body" />
+            <text x="15" y="42" fill="var(--svg-text-sub)" font-size="11" font-weight="600" font-family="var(--font-family)">«package» I/O Storage Layer</text>
+            <rect x="15" y="52" width="270" height="24" rx="3" fill="var(--svg-pill-bg)" stroke="var(--border-subtle)" />
+            <text x="25" y="68" fill="var(--svg-text)" font-size="11" font-family="monospace">«interface» FileStorage</text>
+            <rect x="15" y="80" width="270" height="24" rx="3" fill="var(--svg-pill-bg)" stroke="var(--border-subtle)" />
+            <text x="25" y="96" fill="var(--svg-text)" font-size="11" font-family="monospace">LocalDiskStorage</text>
+            <rect x="15" y="108" width="270" height="24" rx="3" fill="var(--svg-pill-bg)" stroke="var(--border-subtle)" />
+            <text x="25" y="124" fill="var(--svg-text)" font-size="11" font-family="monospace">CloudDriveStorage</text>
+            <rect x="15" y="136" width="270" height="24" rx="3" fill="var(--svg-pill-bg)" stroke="var(--border-subtle)" />
+            <text x="25" y="152" fill="var(--svg-text)" font-size="11" font-family="monospace">FileLockService</text>
+          </g>
+
+          <!-- Package 4: util -->
+          <g class="uml-node" data-key="pkg_util" transform="translate(540, 310)">
+            <path d="M 0 0 L 75 0 L 85 18 L 0 18 Z" fill="var(--svg-node-header-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" />
+            <text x="12" y="14" fill="var(--svg-text)" font-size="12" font-weight="700" font-family="var(--font-family)">util</text>
+            <rect x="0" y="18" width="300" height="152" rx="4" fill="var(--svg-node-bg)" stroke="var(--svg-node-stroke)" stroke-width="1.8" class="node-body" />
+            <text x="15" y="42" fill="var(--svg-text-sub)" font-size="11" font-weight="600" font-family="var(--font-family)">«package» Cross-Cutting Utilities</text>
+            <rect x="15" y="52" width="270" height="24" rx="3" fill="var(--svg-pill-bg)" stroke="var(--border-subtle)" />
+            <text x="25" y="68" fill="var(--svg-text)" font-size="11" font-family="monospace">EncodingDetector</text>
+            <rect x="15" y="80" width="270" height="24" rx="3" fill="var(--svg-pill-bg)" stroke="var(--border-subtle)" />
+            <text x="25" y="96" fill="var(--svg-text)" font-size="11" font-family="monospace">RecentFilesList</text>
+            <rect x="15" y="108" width="270" height="24" rx="3" fill="var(--svg-pill-bg)" stroke="var(--border-subtle)" />
+            <text x="25" y="124" fill="var(--svg-text)" font-size="11" font-family="monospace">ByteConverter</text>
+            <rect x="15" y="136" width="270" height="24" rx="3" fill="var(--svg-pill-bg)" stroke="var(--border-subtle)" />
+            <text x="25" y="152" fill="var(--svg-text)" font-size="11" font-family="monospace">FileHashHelper</text>
+          </g>
+        `;
+      }
+
+      /* ------------------------------------------------------------------------
+         UI RENDER & CONTROLLER LOGIC
+         ------------------------------------------------------------------------ */
+
+      // Render the currently active tab diagram
+      function renderActiveDiagram() {
+        const root = document.getElementById('svg-diagram-root');
+        if (!root) return;
+
+        // Clear previous content
+        root.innerHTML = '';
+
+        let markup = '';
+        switch (state.currentTab) {
+          case 'usecase':
+            markup = renderUseCaseDiagram();
+            break;
+          case 'class':
+            markup = renderClassDiagram();
+            break;
+          case 'sequence':
+            markup = renderSequenceDiagram();
+            break;
+          case 'state':
+            markup = renderStateDiagram();
+            break;
+          case 'activity':
+            markup = renderActivityDiagram();
+            break;
+          case 'package':
+            markup = renderPackageDiagram();
+            break;
+        }
+
+        root.innerHTML = markup;
+
+        // Apply active selection visual highlight
+        if (state.selectedKey) {
+          applySelectionHighlight(state.selectedKey);
+        }
+
+        // Render contextual toolbar
+        updateDiagramToolbar();
+      }
+
+      // Update Left Educational Panel
+      function updateLeftPanel() {
+        const info = DIAGRAM_INFO[state.currentTab];
+        if (!info) return;
+
+        document.getElementById('view-title').textContent = info.title;
+        document.getElementById('view-tag').textContent = info.tag;
+        document.getElementById('callout-text').textContent = info.callout;
+
+        const bulletsList = document.getElementById('view-bullets');
+        bulletsList.innerHTML = info.bullets.map(b => `<li>${b}</li>`).join('');
+
+        // Ensure an element is selected
+        if (!state.selectedKey || !ELEMENT_DETAILS[state.selectedKey]) {
+          state.selectedKey = info.defaultKey;
+        }
+        updateDetailPanel(state.selectedKey);
+      }
+
+      // Populate Detail Inspector Panel
+      function updateDetailPanel(key) {
+        state.selectedKey = key;
+        const details = ELEMENT_DETAILS[key];
+        const titleEl = document.getElementById('detail-name');
+        const badgeEl = document.getElementById('detail-badge');
+        const contentEl = document.getElementById('detail-content');
+
+        if (!details) {
+          titleEl.textContent = "Select an element";
+          badgeEl.textContent = "UML Info";
+          contentEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.85rem;">Click any shape or arrow in the diagram to inspect its definition.</p>`;
+          return;
+        }
+
+        titleEl.textContent = details.name;
+        badgeEl.textContent = details.badge || details.type;
+
+        let html = '';
+
+        if (details.properties) {
+          html += '<table class="detail-kv-table">';
+          for (const [k, v] of Object.entries(details.properties)) {
+            html += `<tr><td class="key">${k}:</td><td class="val">${v}</td></tr>`;
+          }
+          html += '</table>';
+        }
+
+        if (details.description) {
+          html += `<div style="margin-top:0.35rem;">${details.description}</div>`;
+        }
+
+        if (details.steps && details.steps.length) {
+          html += `<div class="detail-section-title">Main Flow Steps</div><ol class="detail-list">`;
+          details.steps.forEach(s => html += `<li>${s}</li>`);
+          html += `</ol>`;
+        }
+
+        if (details.alternatives && details.alternatives.length) {
+          html += `<div class="detail-section-title">Alternative Flows &amp; Exceptions</div><ul class="detail-list">`;
+          details.alternatives.forEach(a => html += `<li>${a}</li>`);
+          html += `</ul>`;
+        }
+
+        if (details.notationGuide) {
+          html += `<div class="detail-section-title">UML Notation Rule</div><div style="font-size:0.8rem; color:var(--text-muted);">${details.notationGuide}</div>`;
+        }
+
+        if (details.cite) {
+          html += `<div class="book-cite"><strong>OOSE Reference:</strong> ${details.cite}</div>`;
+        }
+
+        contentEl.innerHTML = html;
+        applySelectionHighlight(key);
+      }
+
+      // Visually highlight active SVG node or connector
+      function applySelectionHighlight(key) {
+        document.querySelectorAll('.uml-node.selected, .uml-connector.selected').forEach(el => {
+          el.classList.remove('selected');
+        });
+
+        const target = document.querySelector(`[data-key="${key}"]`);
+        if (target) {
+          target.classList.add('selected');
+        }
+      }
+
+      // Dynamic Contextual Toolbar Updates (Sequence controls, State Simulator)
+      function updateDiagramToolbar() {
+        const tbControls = document.getElementById('tb-controls');
+        if (!tbControls) return;
+
+        if (state.currentTab === 'sequence') {
+          const isPlaying = state.sequenceTimer !== null;
+          tbControls.innerHTML = `
+            <button class="tb-btn" id="seq-btn-prev" ${state.sequenceStep <= 0 ? 'disabled' : ''}>◀ Prev</button>
+            <button class="tb-btn" id="seq-btn-step" ${state.sequenceStep >= state.totalSequenceSteps ? 'disabled' : ''}>Step ▶</button>
+            <button class="tb-btn ${isPlaying ? 'active-sim' : ''}" id="seq-btn-play">${isPlaying ? '⏸ Pause' : '▶ Play'}</button>
+            <button class="tb-btn" id="seq-btn-all">Show All</button>
+            <span class="tb-info" style="margin-left:0.4rem;">
+              Step <strong>${state.sequenceStep === 0 ? 'All' : state.sequenceStep}</strong> / ${state.totalSequenceSteps}
+            </span>
+          `;
+
+          // Bind toolbar buttons
+          document.getElementById('seq-btn-prev').addEventListener('click', () => {
+            stopSequencePlay();
+            stepSequence(-1);
+          });
+          document.getElementById('seq-btn-step').addEventListener('click', () => {
+            stopSequencePlay();
+            stepSequence(1);
+          });
+          document.getElementById('seq-btn-play').addEventListener('click', () => {
+            toggleSequencePlay();
+          });
+          document.getElementById('seq-btn-all').addEventListener('click', () => {
+            stopSequencePlay();
+            state.sequenceStep = 0;
+            renderActiveDiagram();
+            updateDetailPanel('seq_msg_1');
+          });
+
+        } else if (state.currentTab === 'state') {
+          // Dynamic transitions available from state.currentState
+          const transitionsMap = {
+            'Initial': [
+              { label: 'initWorkspace()', target: 'Closed', key: 't_init_closed' }
+            ],
+            'Closed': [
+              { label: 'openRequest(path) [exists]', target: 'Opening', key: 't_closed_opening' }
+            ],
+            'Opening': [
+              { label: 'readSuccess [valid]', target: 'ActiveClean', key: 't_opening_clean' },
+              { label: 'readError / showErr()', target: 'Closed', key: 't_opening_closed' }
+            ],
+            'ActiveClean': [
+              { label: 'keyTyped [isEditable]', target: 'ActiveModified', key: 't_clean_dirty' },
+              { label: 'closeRequest / flush()', target: 'Closing', key: 't_clean_closing' }
+            ],
+            'ActiveModified': [
+              { label: 'saveRequest [canWrite]', target: 'Saving', key: 't_dirty_saving' },
+              { label: 'undoAll [bufferClean]', target: 'ActiveClean', key: 't_dirty_clean' }
+            ],
+            'Saving': [
+              { label: 'writeSuccess / updateTime()', target: 'ActiveClean', key: 't_saving_clean' }
+            ],
+            'Closing': [
+              { label: 'closed / dispose()', target: 'Final', key: 't_closing_final' }
+            ],
+            'Final': []
+          };
+
+          const avail = transitionsMap[state.currentState] || [];
+          let btnsHtml = `
+            <span class="tb-info">
+              Current State: <strong style="color:var(--accent); font-size:0.9rem;">${state.currentState}</strong>
+            </span>
+          `;
+
+          if (avail.length > 0) {
+            avail.forEach(t => {
+              btnsHtml += `<button class="tb-btn sim-event-btn" data-target="${t.target}" data-key="${t.key}">⚡ ${t.label}</button>`;
+            });
+          }
+
+          // Restart button when Final is reached or anytime
+          btnsHtml += `<button class="tb-btn" id="state-btn-restart">↺ Restart Simulation</button>`;
+
+          tbControls.innerHTML = btnsHtml;
+
+          // Event listeners for state transitions
+          document.querySelectorAll('.sim-event-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              const targetState = btn.dataset.target;
+              const transKey = btn.dataset.key;
+              state.currentState = targetState;
+              renderActiveDiagram();
+              updateDetailPanel(transKey || `st_${targetState.toLowerCase()}`);
+            });
+          });
+
+          document.getElementById('state-btn-restart').addEventListener('click', () => {
+            state.currentState = 'Closed';
+            renderActiveDiagram();
+            updateDetailPanel('st_closed');
+          });
+
+        } else {
+          // Default info for other tabs
+          tbControls.innerHTML = `
+            <span class="tb-info">
+              🔍 <strong>Tip:</strong> Click any shape or connection arrow to reveal its formal OOSE properties.
+            </span>
+          `;
+        }
+      }
+
+      /* ------------------------------------------------------------------------
+         SEQUENCE CONTROLLER
+         ------------------------------------------------------------------------ */
+      function stepSequence(dir) {
+        let next = state.sequenceStep + dir;
+        if (next < 1) next = 1;
+        if (next > state.totalSequenceSteps) {
+          next = state.totalSequenceSteps;
+          stopSequencePlay();
+        }
+        state.sequenceStep = next;
+        renderActiveDiagram();
+        updateDetailPanel(`seq_msg_${next}`);
+      }
+
+      function toggleSequencePlay() {
+        if (state.sequenceTimer !== null) {
+          stopSequencePlay();
+        } else {
+          startSequencePlay();
+        }
+      }
+
+      function startSequencePlay() {
+        stopSequencePlay();
+        if (state.sequenceStep >= state.totalSequenceSteps || state.sequenceStep === 0) {
+          state.sequenceStep = 1;
+        }
+        renderActiveDiagram();
+        updateDetailPanel(`seq_msg_${state.sequenceStep}`);
+
+        state.sequenceTimer = setInterval(() => {
+          if (state.sequenceStep < state.totalSequenceSteps) {
+            state.sequenceStep++;
+            renderActiveDiagram();
+            updateDetailPanel(`seq_msg_${state.sequenceStep}`);
+          } else {
+            stopSequencePlay();
+            renderActiveDiagram();
+          }
+        }, 900);
+        updateDiagramToolbar();
+      }
+
+      function stopSequencePlay() {
+        if (state.sequenceTimer !== null) {
+          clearInterval(state.sequenceTimer);
+          state.sequenceTimer = null;
+          updateDiagramToolbar();
+        }
+      }
+
+      /* ------------------------------------------------------------------------
+         EXPORT HANDLERS: SVG & PNG (STANDALONE COMPLIANT)
+         ------------------------------------------------------------------------ */
+
+      // Export serialized SVG with CSS variables resolved to concrete RGB/Hex colors
+      function exportDiagramSVG() {
+        const svgEl = document.getElementById('main-svg');
+        if (!svgEl) return;
+
+        // Clone SVG to isolate export alterations
+        const clone = svgEl.cloneNode(true);
+        clone.removeAttribute('id');
+
+        // Resolve all CSS variables across cloned SVG elements
+        const comp = getComputedStyle(document.body);
+        const elements = [clone, ...clone.querySelectorAll('*')];
+
+        elements.forEach(el => {
+          // Inline computed styles
+          const elComp = window.getComputedStyle(el);
+          ['fill', 'stroke', 'stroke-width', 'font-family', 'font-size', 'font-weight', 'stroke-dasharray'].forEach(prop => {
+            const val = elComp.getPropertyValue(prop);
+            if (val && val !== 'none' && val !== 'normal') {
+              el.setAttribute(prop, val);
+            }
+          });
+
+          // Replace var(--...) in attributes
+          for (let attr of el.attributes) {
+            if (attr.value && attr.value.includes('var(')) {
+              let resolved = attr.value;
+              const matches = attr.value.match(/var\((--[a-zA-Z0-9-]+)\)/g);
+              if (matches) {
+                matches.forEach(m => {
+                  const varName = m.replace('var(', '').replace(')', '');
+                  const varVal = comp.getPropertyValue(varName).trim();
+                  if (varVal) resolved = resolved.replace(m, varVal);
+                });
+                attr.value = resolved;
+              }
+            }
+          }
+        });
+
+        // Add standard standalone SVG namespace
+        clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+        clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
+
+        const serializer = new XMLSerializer();
+        const svgString = serializer.serializeToString(clone);
+        const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `uml-${state.currentTab}-diagram.svg`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      // Export diagram as 2x resolution PNG via canvas
+      function exportDiagramPNG() {
+        const svgEl = document.getElementById('main-svg');
+        if (!svgEl) return;
+
+        const clone = svgEl.cloneNode(true);
+        const comp = getComputedStyle(document.body);
+
+        [clone, ...clone.querySelectorAll('*')].forEach(el => {
+          const elComp = window.getComputedStyle(el);
+          ['fill', 'stroke', 'stroke-width', 'font-family', 'font-size', 'font-weight', 'stroke-dasharray'].forEach(prop => {
+            const val = elComp.getPropertyValue(prop);
+            if (val && val !== 'none' && val !== 'normal') {
+              el.setAttribute(prop, val);
+            }
+          });
+
+          for (let attr of el.attributes) {
+            if (attr.value && attr.value.includes('var(')) {
+              let resolved = attr.value;
+              const matches = attr.value.match(/var\((--[a-zA-Z0-9-]+)\)/g);
+              if (matches) {
+                matches.forEach(m => {
+                  const varName = m.replace('var(', '').replace(')', '');
+                  const varVal = comp.getPropertyValue(varName).trim();
+                  if (varVal) resolved = resolved.replace(m, varVal);
+                });
+                attr.value = resolved;
+              }
+            }
+          }
+        });
+
+        clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+        const serializer = new XMLSerializer();
+        const svgString = serializer.serializeToString(clone);
+        const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+
+        const img = new Image();
+        img.onload = () => {
+          // Draw at 2x resolution for retina sharpness
+          const scale = 2;
+          const canvas = document.createElement('canvas');
+          canvas.width = 940 * scale;
+          canvas.height = 560 * scale;
+          const ctx = canvas.getContext('2d');
+
+          // Fill background according to active theme
+          const bgColor = comp.getPropertyValue('--svg-bg').trim() || '#ffffff';
+          ctx.fillStyle = bgColor;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(url);
+
+          canvas.toBlob(blob => {
+            if (!blob) return;
+            const pngUrl = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = pngUrl;
+            a.download = `uml-${state.currentTab}-diagram.png`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(pngUrl);
+          }, 'image/png');
+        };
+        img.src = url;
+      }
+
+      /* ------------------------------------------------------------------------
+         THEME TOGGLE
+         ------------------------------------------------------------------------ */
+      function toggleTheme() {
+        const current = document.documentElement.getAttribute('data-theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const next = current === 'dark' ? 'light' : 'dark';
+
+        document.documentElement.setAttribute('data-theme', next);
+        state.theme = next;
+
+        const icon = document.getElementById('theme-icon');
+        const label = document.getElementById('theme-label');
+        if (icon) icon.textContent = next === 'dark' ? '☀️' : '🌙';
+        if (label) label.textContent = next === 'dark' ? 'Light' : 'Dark';
+
+        // Re-render to refresh markers and canvas fills
+        renderActiveDiagram();
+      }
+
+      /* ------------------------------------------------------------------------
+         QUIZ MODAL CONTROLLER
+         ------------------------------------------------------------------------ */
+      function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+
+        let html = `
+          <div style="margin-bottom:1rem; display:flex; justify-content:space-between; align-items:center;">
+            <span>Test your comprehension of Lethbridge &amp; Laganière UML modeling conventions:</span>
+            <span style="font-weight:700; color:var(--accent);" id="quiz-score-badge">Score: ${state.quizScore} / ${QUIZ_QUESTIONS.length}</span>
+          </div>
+        `;
+
+        QUIZ_QUESTIONS.forEach((q, idx) => {
+          html += `
+            <div class="quiz-card" data-qidx="${idx}">
+              <div class="quiz-question">${q.q}</div>
+              <div class="quiz-options">
+                ${q.opts.map((opt, oIdx) => `
+                  <button class="quiz-opt-btn" data-qidx="${idx}" data-oidx="${oIdx}">${opt}</button>
+                `).join('')}
+              </div>
+              <div class="quiz-feedback" id="quiz-fb-${idx}" style="display:none;"></div>
+            </div>
+          `;
+        });
+
+        container.innerHTML = html;
+
+        // Attach click handlers
+        container.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qIdx = parseInt(btn.dataset.qidx, 10);
+            const oIdx = parseInt(btn.dataset.oidx, 10);
+            const q = QUIZ_QUESTIONS[qIdx];
+            const card = container.querySelector(`.quiz-card[data-qidx="${qIdx}"]`);
+            const fb = document.getElementById(`quiz-fb-${qIdx}`);
+
+            // Disable all buttons in this question
+            card.querySelectorAll('.quiz-opt-btn').forEach((b, bIdx) => {
+              b.disabled = true;
+              if (bIdx === q.correct) {
+                b.classList.add('correct');
+              }
+            });
+
+            if (oIdx === q.correct) {
+              btn.classList.add('correct');
+              state.quizScore++;
+              fb.style.color = 'var(--callout-text)';
+              fb.innerHTML = `✓ Correct! ${q.exp}`;
+            } else {
+              btn.classList.add('wrong');
+              fb.style.color = '#ef4444';
+              fb.innerHTML = `✗ Incorrect. ${q.exp}`;
+            }
+            fb.style.display = 'block';
+
+            document.getElementById('quiz-score-badge').textContent = `Score: ${state.quizScore} / ${QUIZ_QUESTIONS.length}`;
+          });
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         EVENT ATTACHMENTS & INITIALIZATION
+         ------------------------------------------------------------------------ */
+      function initEvents() {
+        // Tab pill switching
+        document.querySelectorAll('.tab-pill').forEach(pill => {
+          pill.addEventListener('click', () => {
+            const tab = pill.dataset.tab;
+            if (tab === state.currentTab) return;
+
+            document.querySelectorAll('.tab-pill').forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+
+            stopSequencePlay();
+            state.currentTab = tab;
+            state.selectedKey = DIAGRAM_INFO[tab].defaultKey;
+            state.sequenceStep = 0;
+
+            updateLeftPanel();
+            renderActiveDiagram();
+          });
+        });
+
+        // Event delegation for SVG element selections (click on shapes or lines)
+        document.getElementById('svg-container').addEventListener('click', (e) => {
+          const selectable = e.target.closest('[data-key]');
+          if (selectable) {
+            const key = selectable.dataset.key;
+            updateDetailPanel(key);
+          }
+        });
+
+        // Header Action buttons
+        document.getElementById('btn-export-svg').addEventListener('click', exportDiagramSVG);
+        document.getElementById('btn-export-png').addEventListener('click', exportDiagramPNG);
+        document.getElementById('btn-theme-toggle').addEventListener('click', toggleTheme);
+
+        // Modals
+        document.getElementById('btn-cheat-sheet').addEventListener('click', () => {
+          document.getElementById('modal-cheat-sheet').classList.add('open');
+        });
+        document.getElementById('btn-quiz').addEventListener('click', () => {
+          state.quizScore = 0;
+          renderQuiz();
+          document.getElementById('modal-quiz').classList.add('open');
+        });
+
+        // Modal close buttons
+        document.querySelectorAll('.modal-close-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.close;
+            document.getElementById(id).classList.remove('open');
+          });
+        });
+
+        document.querySelectorAll('.modal-backdrop').forEach(modal => {
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) modal.classList.remove('open');
+          });
+        });
+
+        // Keyboard navigation
+        window.addEventListener('keydown', (e) => {
+          // Modal escape
+          if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+            return;
+          }
+
+          // Sequence tab arrow keys
+          if (state.currentTab === 'sequence') {
+            if (e.key === 'ArrowRight') {
+              e.preventDefault();
+              stopSequencePlay();
+              stepSequence(1);
+            } else if (e.key === 'ArrowLeft') {
+              e.preventDefault();
+              stopSequencePlay();
+              stepSequence(-1);
+            } else if (e.key === ' ' || e.code === 'Space') {
+              e.preventDefault();
+              toggleSequencePlay();
+            }
+          }
+
+          // Number keys 1-6 for fast tab switching
+          if (!e.ctrlKey && !e.altKey && !e.metaKey && e.key >= '1' && e.key <= '6') {
+            const tabs = ['usecase', 'class', 'sequence', 'state', 'activity', 'package'];
+            const target = tabs[parseInt(e.key, 10) - 1];
+            const pill = document.querySelector(`.tab-pill[data-tab="${target}"]`);
+            if (pill) pill.click();
+          }
+        });
+      }
+
+      // App Entry Point
+      function initApp() {
+        initEvents();
+        updateLeftPanel();
+        renderActiveDiagram();
+      }
+
+      // Launch when DOM is ready
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+
+    })();
+  </script>
+</body>
+</html>
