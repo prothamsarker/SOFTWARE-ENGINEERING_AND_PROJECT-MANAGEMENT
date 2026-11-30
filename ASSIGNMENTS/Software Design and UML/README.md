@@ -1,10 +1,10 @@
 # UML Modeling Visualizer
 
-[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Open_Visualizer-blue?style=for-the-badge)](https://prothamsarker.github.io/SOFTWARE-ENGINEERING_AND_PROJECT-MANAGEMENT/)
-[![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Active-success?style=for-the-badge)](https://prothamsarker.github.io/SOFTWARE-ENGINEERING_AND_PROJECT-MANAGEMENT/)
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Open_Visualizer-blue?style=for-the-badge)](https://prothamsarker.github.io/UML-Modeling-Visualizer/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Active-success?style=for-the-badge)](https://prothamsarker.github.io/UML-Modeling-Visualizer/)
 
 > **👉 Click here to launch the live interactive app:**  
-> ### [🔗 https://prothamsarker.github.io/SOFTWARE-ENGINEERING_AND_PROJECT-MANAGEMENT/](https://prothamsarker.github.io/SOFTWARE-ENGINEERING_AND_PROJECT-MANAGEMENT/)
+> ### [🔗 https://prothamsarker.github.io/UML-Modeling-Visualizer/](https://prothamsarker.github.io/UML-Modeling-Visualizer/)
 
 ---
 
@@ -22,6 +22,7 @@ An interactive educational single-file web application for Software Engineering,
 - **Department:** Department of Information and Communication Technology (ICT)
 - **Institution:** Mawlana Bhashani Science and Technology University (MBSTU)
 - **Source File:** [index.html](./index.html)
+- **Live Deployment:** [https://prothamsarker.github.io/UML-Modeling-Visualizer/](https://prothamsarker.github.io/UML-Modeling-Visualizer/)
 
 ---
 
@@ -66,6 +67,6 @@ npx serve .
 
 ---
 
-## 🌐 Live GitHub Pages URL
-- **Live Interactive Web App:** [https://prothamsarker.github.io/SOFTWARE-ENGINEERING_AND_PROJECT-MANAGEMENT/](https://prothamsarker.github.io/SOFTWARE-ENGINEERING_AND_PROJECT-MANAGEMENT/)
+## 🌐 Live URL
+- **Live Interactive Web App:** [https://prothamsarker.github.io/UML-Modeling-Visualizer/](https://prothamsarker.github.io/UML-Modeling-Visualizer/)
 - **Repository Path:** [`ASSIGNMENTS/Software Design and UML/`](https://github.com/prothamsarker/SOFTWARE-ENGINEERING_AND_PROJECT-MANAGEMENT/tree/main/ASSIGNMENTS/Software%20Design%20and%20UML)
